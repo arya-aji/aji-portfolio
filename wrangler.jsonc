@@ -20,6 +20,12 @@
 		{ "name": "EMAIL", "destination_address": "builtbyaji.dev@gmail.com" }
 	],
 	"vars": { "CONTACT_TO": "builtbyaji.dev@gmail.com" },
+	// Pull request previews (Workers Builds runs `npx wrangler preview` on non-main branches).
+	// The preview form mails the same verified inbox as production.
+	"previews": {
+		"vars": { "CONTACT_TO": "builtbyaji.dev@gmail.com" },
+		"send_email": [{ "name": "EMAIL", "destination_address": "builtbyaji.dev@gmail.com" }]
+	},
 	"workers_dev": true,
 	"preview_urls": true,
 	"routes": [
