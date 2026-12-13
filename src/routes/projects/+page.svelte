@@ -6,8 +6,8 @@
 </script>
 
 <Seo
-	title="Projects: full-stack apps, data, automation and extensions"
-	description="Case studies from Arya Aji Kusuma: Gerbang Dinas, a live CAT tryout SaaS; Recap Suite, an AI video studio; a computer-vision map pipeline; automation bots; and internal tools that save 15+ hours a week."
+	title="Projects: SaaS, AI tools and browser extensions"
+	description="Case studies from Arya Aji Kusuma: Gerbang Dinas, a live exam-practice SaaS with 298 active users; MiniTube PiP, a 5-star Chrome extension; and SaaS and AI side projects."
 />
 
 <section class="wrap page">
@@ -15,8 +15,8 @@
 		<p class="eyebrow">Projects</p>
 		<h1>Things I’ve built</h1>
 		<p class="lede">
-			Things I’ve shipped, from a live tryout SaaS and an AI video studio to the internal tools that
-			replaced a team’s spreadsheets.
+			Things I’ve shipped, from a live exam-practice SaaS and a Chrome extension to SaaS and AI side
+			projects.
 		</p>
 	</header>
 	<div class="grid">

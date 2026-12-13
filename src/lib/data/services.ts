@@ -96,6 +96,13 @@ export const steps = [
 	}
 ];
 
+// Short version of the process for the home page.
+export const rescueSteps = [
+	{ title: 'Request a free 20-minute call', text: 'Describe what is broken in the form.' },
+	{ title: 'Get a fixed quote in 24 hours', text: 'Scope, price and delivery date, in writing.' },
+	{ title: 'Pay per milestone', text: 'Through Upwork escrow, released only after you approve the work.' }
+];
+
 export const faq = [
 	{
 		q: 'What stack do you work in?',

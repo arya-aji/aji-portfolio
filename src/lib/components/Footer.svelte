@@ -17,7 +17,7 @@
 		<nav aria-label="Site">
 			<h2>Navigation</h2>
 			<ul>
-				<li><a href="/#experience">Experience</a></li>
+				<li><a href="/resume">Experience</a></li>
 				<li><a href="/projects">Work</a></li>
 				<li><a href="/#services">Services</a></li>
 				<li><a href="/notes">Notes</a></li>
