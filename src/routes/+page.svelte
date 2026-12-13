@@ -129,9 +129,9 @@
 		<img
 			class="portrait"
 			src="/img/arya-cutout.webp"
-			alt="Portrait of Arya Aji Kusuma with arms crossed"
-			width="640"
-			height="825"
+			alt="Pixel-art portrait of Arya Aji Kusuma"
+			width="496"
+			height="640"
 			fetchpriority="high"
 			decoding="async"
 		/>
@@ -472,6 +472,7 @@
 		mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
 		animation: fade 1.2s var(--ease-out) 200ms both;
 		pointer-events: none;
+		image-rendering: pixelated;
 	}
 	@keyframes fade {
 		from {

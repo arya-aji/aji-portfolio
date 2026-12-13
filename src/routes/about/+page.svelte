@@ -52,7 +52,7 @@
 				<a class="btn ghost" href="/resume">Read the resume</a>
 			</p>
 		</div>
-		<img src="/img/arya-cutout.webp" alt="Pixel-art portrait of Arya Aji Kusuma with arms crossed" width="640" height="825" />
+		<img src="/img/arya-cutout.webp" alt="Pixel-art portrait of Arya Aji Kusuma" width="496" height="640" />
 	</div>
 </section>
 
@@ -78,6 +78,7 @@
 		padding-top: var(--space-xl);
 		-webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
 		mask-image: linear-gradient(to bottom, #000 85%, transparent);
+		image-rendering: pixelated;
 	}
 	h2 {
 		font-size: var(--step-2);
