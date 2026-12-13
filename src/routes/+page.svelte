@@ -108,14 +108,10 @@
 	{jsonLd}
 />
 
-<!-- HERO: giant name, half solid, half outline, portrait standing over it -->
+<!-- HERO: the offer is the largest text; the name sits smaller beside the portrait -->
 <section class="hero" aria-labelledby="hero-h">
 	<div class="container hero-in">
-		<h1 id="hero-h" class="mega">
-			<span class="solid">Arya</span>
-			<span class="outline">Aji</span>
-			<span class="visually-hidden">Kusuma, full-stack, data and automation developer</span>
-		</h1>
+		<h1 id="hero-h" class="headline">I take over, fix and harden <span class="outline">Next.js</span> and <span class="outline">Supabase</span> apps for small teams.</h1>
 
 		<img
 			class="portrait"
@@ -128,8 +124,8 @@
 		/>
 
 		<div class="hero-copy">
+			<p class="name-line"><span class="solid">Arya</span> <span class="outline">Aji</span> Kusuma</p>
 			<p class="role" aria-label={roles[0]}><span aria-hidden="true">{typed}</span><span class="caret" aria-hidden="true"></span></p>
-			<p class="offer">I take over, fix and harden Next.js and Supabase apps for small teams.</p>
 			<p class="tag">Inherited a half-finished codebase, or an MVP that breaks once real users arrive? I find what’s broken, fix it in tested milestones and hand it back documented.</p>
 			<div class="hero-actions">
 				<a class="btn arrow" href={bookingHref}>Book a free 20-minute call</a>
@@ -374,15 +370,19 @@
 		}
 	}
 
-	/* Hero offer line */
-	.offer {
-		margin-top: var(--space-md);
+	/* Name line under the offer headline */
+	.name-line {
 		font-family: var(--font-display);
-		font-weight: 800;
-		font-size: clamp(1.15rem, 0.6vw + 1rem, 1.45rem);
-		line-height: 1.2;
-		letter-spacing: -0.015em;
+		font-weight: 900;
+		font-size: clamp(1.5rem, 1.2vw + 1rem, 2.25rem);
+		line-height: 1;
+		letter-spacing: -0.035em;
+		text-transform: uppercase;
+		font-variation-settings: 'wdth' 118;
 		color: var(--color-ink);
+	}
+	.name-line .outline {
+		-webkit-text-stroke-width: 1.25px;
 	}
 
 	.more-h {
@@ -458,30 +458,21 @@
 		align-content: space-between;
 		padding-bottom: 0;
 	}
-	.mega {
+	.headline {
 		grid-area: name;
 		position: relative;
-		z-index: 1;
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		max-width: none;
+		z-index: 3;
+		max-width: 15ch;
 		margin: 0;
-		font-size: clamp(4.25rem, 13.2vw, 13rem);
-		line-height: 0.82;
-		letter-spacing: -0.045em;
-		text-transform: uppercase;
-		font-variation-settings: 'wdth' 118;
-		text-wrap: nowrap;
-	}
-	.mega > span {
-		display: inline-block;
+		font-size: clamp(2.75rem, 5.2vw, 5.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.04em;
+		text-wrap: balance;
 		animation: rise 1s var(--ease-out) both;
 	}
 	.outline {
 		color: transparent;
-		-webkit-text-stroke: clamp(1.5px, 0.22vw, 3px) var(--color-ink);
-		animation-delay: 120ms !important;
+		-webkit-text-stroke: clamp(1.25px, 0.16vw, 2.25px) var(--color-ink);
 	}
 	@keyframes rise {
 		from {
@@ -493,7 +484,7 @@
 	.portrait {
 		position: absolute;
 		z-index: 2;
-		left: 50%;
+		left: 72%;
 		bottom: 0;
 		height: 90%;
 		width: auto;
@@ -601,9 +592,9 @@
 			grid-template-areas: 'name' 'portrait' 'copy' 'social';
 			min-height: 0;
 		}
-		.mega {
-			font-size: clamp(3rem, 16vw, 8rem);
-			font-variation-settings: 'wdth' 100;
+		.headline {
+			max-width: none;
+			font-size: clamp(2.25rem, 9vw, 3.75rem);
 		}
 		.portrait {
 			grid-area: portrait;
@@ -820,7 +811,7 @@
 		transform: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.mega > span,
+		.headline,
 		.portrait {
 			animation: none;
 		}
