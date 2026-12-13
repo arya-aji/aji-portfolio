@@ -38,7 +38,7 @@
 
 			<section class="job">
 				<h3>Computer Specialist (Pranata Komputer Ahli Pertama)</h3>
-				<p class="when">BPS-Statistics Indonesia, Jakarta Pusat. 2019 to now</p>
+				<p class="when">Public sector, Jakarta. 2019 to now</p>
 				<ul>
 					<li><strong>Full-stack:</strong> built 5+ web apps used across units, making reporting about 40% faster, and replaced paid software with open-source builds, saving about $12,000 a year in licences.</li>
 					<li><strong>Data:</strong> delivered geospatial monitoring dashboards used by 200+ field officers, and a computer-vision pipeline (FastAPI, OpenCV, OCR) that straightens and indexes photographed field maps.</li>
