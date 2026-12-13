@@ -9,7 +9,7 @@ export type Role = {
 	link?: { label: string; href: string };
 };
 
-// Day job at BPS is shown openly; never mention the statistical publications.
+// Day job: do not name the employer; never mention the statistical publications.
 export const experience: Role[] = [
 	{
 		title: 'Freelance Full-Stack & Automation Developer',
@@ -28,7 +28,7 @@ export const experience: Role[] = [
 	},
 	{
 		title: 'Computer Specialist (Pranata Komputer)',
-		org: 'BPS-Statistics Indonesia, Jakarta Pusat',
+		org: 'Public sector, Jakarta',
 		where: 'Jakarta · On-site',
 		from: '2019',
 		to: 'Now',

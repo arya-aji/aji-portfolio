@@ -20,10 +20,10 @@ export type Work = {
 	featured: boolean;
 };
 
-// Ordered by focus: full-stack apps, data (BPS), automation, browser extensions.
+// Ordered by focus: full-stack apps, data, automation, browser extensions.
 // featured: true marks the released, live products shown first on the home page.
 // Sourced from the READMEs and docs of github.com/arya-aji repositories.
-// Private repos and all BPS work get no GitHub link. BPS work is named; never mention the statistical publications.
+// Private repos get no GitHub link. Do not name the employer or its projects; never mention the statistical publications.
 export const work: Work[] = [
 	{
 		slug: 'gerbang-dinas',
