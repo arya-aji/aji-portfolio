@@ -19,7 +19,7 @@
 			<ul>
 				<li><a href="/resume">Experience</a></li>
 				<li><a href="/projects">Work</a></li>
-				<li><a href="/#services">Services</a></li>
+				<li><a href="/services">Services</a></li>
 				<li><a href="/notes">Notes</a></li>
 				<li><a href="/about">About</a></li>
 			</ul>
