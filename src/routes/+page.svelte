@@ -126,15 +126,17 @@
 	<div class="container hero-in">
 		<h1 id="hero-h" class="headline">I take over, fix and harden <span class="outline">Next.js</span> and <span class="outline">Supabase</span> apps for small teams.</h1>
 
-		<img
-			class="portrait"
-			src="/img/arya-cutout.webp"
-			alt="Portrait of Arya Aji Kusuma with arms crossed"
-			width="640"
-			height="825"
-			fetchpriority="high"
-			decoding="async"
-		/>
+		<span class="portrait">
+			<img
+				src="/img/arya-cutout.webp"
+				alt="Pixel-art portrait of Arya Aji Kusuma"
+				width="724"
+				height="719"
+				fetchpriority="high"
+				decoding="async"
+			/>
+			<img class="portrait-color" src="/img/arya-cutout-color.webp" alt="" aria-hidden="true" width="724" height="719" decoding="async" />
+		</span>
 
 		<div class="hero-copy">
 			<p class="name-line"><span class="solid">Arya</span> <span class="outline">Aji</span> Kusuma</p>
@@ -470,8 +472,24 @@
 		transform: translateX(-50%);
 		-webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
 		mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+		aspect-ratio: 724 / 719;
 		animation: fade 1.2s var(--ease-out) 200ms both;
-		pointer-events: none;
+	}
+	.portrait img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		image-rendering: pixelated;
+	}
+	/* grayscale by default; the colour version fades in on hover */
+	.portrait .portrait-color {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 400ms var(--ease-out);
+	}
+	.portrait:hover .portrait-color {
+		opacity: 1;
 	}
 	@keyframes fade {
 		from {
@@ -721,6 +739,9 @@
 		.headline,
 		.portrait {
 			animation: none;
+		}
+		.portrait .portrait-color {
+			transition: none;
 		}
 		:global(html.js) .reveal {
 			opacity: 1;
