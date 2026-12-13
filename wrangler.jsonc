@@ -1,19 +1,25 @@
 {
-	// Static site on Cloudflare Workers (assets only, no Worker script).
-	// `npm run build` writes the prerendered site to ./build; `wrangler deploy` uploads it.
+	// Deployed by Cloudflare Workers Builds (Git connected to this repo, branch main):
+	// build command `npm run build`, deploy command `npx wrangler deploy`.
+	// The build writes the prerendered site to ./build; worker/index.js serves it
+	// and redirects www.aryaaji.com to aryaaji.com.
+	// The contact form reads PUBLIC_WEB3FORMS_KEY at build time: set it under
+	// Workers & Pages > aryaaji > Settings > Build > Variables and secrets.
 	"$schema": "https://unpkg.com/wrangler@4/config-schema.json",
 	"name": "aryaaji",
+	"main": "worker/index.js",
 	"compatibility_date": "2026-12-01",
 	"assets": {
 		"directory": "./build",
+		"binding": "ASSETS",
+		"run_worker_first": true,
 		"not_found_handling": "404-page",
 		"html_handling": "auto-trailing-slash"
 	},
 	"workers_dev": true,
-	"preview_urls": true
-	// Cutover to the real domain (only after the DNS records that point at GitHub Pages are removed):
-	// "routes": [
-	// 	{ "pattern": "aryaaji.com", "custom_domain": true },
-	// 	{ "pattern": "www.aryaaji.com", "custom_domain": true }
-	// ]
+	"preview_urls": true,
+	"routes": [
+		{ "pattern": "aryaaji.com", "custom_domain": true },
+		{ "pattern": "www.aryaaji.com", "custom_domain": true }
+	]
 }
