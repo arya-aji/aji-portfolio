@@ -14,15 +14,16 @@ export const experience: Role[] = [
 	{
 		title: 'Freelance Full-Stack & Automation Developer',
 		org: 'Self-employed',
-		where: 'Remote · Clients worldwide',
+		where: 'Remote',
 		from: '2024',
 		to: 'Now',
 		points: [
 			'Build full-stack web apps, data pipelines, automations and browser extensions for small teams, quoted per milestone through Upwork escrow.',
-			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase with Midtrans checkout and AI-drafted, human-reviewed questions.',
-			'Shipped Recap Suite, an Electron studio that turns comic chapters into narrated videos with vision AI, text-to-speech and FFmpeg.'
+			'Ongoing client engagement: manage an ERPNext setup, add items to the warehouse and keep records complete and the team’s workflow on track.',
+			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase that has 298 active users.',
+			'Shipped MiniTube PiP, a Manifest V3 extension rated 5 stars on the Chrome Web Store that pops YouTube into Picture-in-Picture in one click.'
 		],
-		tags: ['SvelteKit', 'Supabase', 'Electron', 'Manifest V3', 'Python'],
+		tags: ['SvelteKit', 'Supabase', 'ERPNext', 'Manifest V3', 'Python'],
 		link: { label: 'Hire on Upwork', href: 'https://www.upwork.com/freelancers/aryaajik' }
 	},
 	{
@@ -34,12 +35,8 @@ export const experience: Role[] = [
 		points: [
 			'Turned spreadsheet-heavy reporting into 5+ validated web apps, making reports about 40% faster.',
 			'Wrote scheduled Python jobs that remove 15+ hours a week of copy-paste and reshaping.',
-			'Shipped geospatial monitoring dashboards used by 200+ field officers, and retired paid software worth about $12,000 a year.',
-			'Added LLM steps that automate about 80% of routine drafting and metadata classification, with a human reviewing.',
-			'Built a computer-vision pipeline that straightens, enhances and OCRs photographed field maps, and Playwright bots that replace manual form entry.'
 		],
-		tags: ['Python', 'FastAPI', 'OpenCV', 'Playwright', 'PostgreSQL', 'LLM APIs'],
-		link: { label: 'Read the case study', href: '/projects/internal-reporting-tools' }
+		tags: ['Python', 'FastAPI', 'OpenCV', 'Playwright', 'PostgreSQL', 'LLM APIs']
 	},
 	{
 		title: 'D4 Applied Statistics',

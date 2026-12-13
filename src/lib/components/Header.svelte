@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { nav } from '$lib/site';
+	import { nav, bookingHref, ctaShort } from '$lib/site';
 
 	let open = $state(false);
 	let scrolled = $state(false);
@@ -39,7 +39,7 @@
 			</ul>
 		</nav>
 
-		<a class="btn sm arrow cta" href="/contact">Let’s talk</a>
+		<a class="btn sm arrow cta" href={bookingHref}>{ctaShort}</a>
 
 		<button class="toggle" type="button" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onclick={() => (open = !open)}>
 			<span class="bars" class:x={open} aria-hidden="true"><i></i><i></i></span>
