@@ -15,7 +15,7 @@ npm run build   # outputs to build/
 npx wrangler dev   # serve build/ the way the Worker does
 ```
 
-The contact form posts to Web3Forms. Set `PUBLIC_WEB3FORMS_KEY` in `.env` locally, and as a build variable in Cloudflare (Workers & Pages > aryaaji > Settings > Build > Variables and secrets).
+The contact form posts to `/api/contact` on the same Worker (`worker/contact.js`), which checks it and emails it through Cloudflare Email Routing. No third-party form service or key is needed; the destination address in `wrangler.jsonc` must be verified in Email Routing.
 
 ## Design tooling
 

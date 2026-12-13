@@ -1,19 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { env } from '$env/dynamic/public';
 	import { site } from '$lib/site';
-
-	const key = env.PUBLIC_WEB3FORMS_KEY ?? '';
 
 	// compact: name, email and message only (home page). secondary: an extra link button beside Send.
 	let { compact = false, secondary }: { compact?: boolean; secondary?: { label: string; href: string } } = $props();
 
 	let message = $state('');
 	let sending = $state(false);
+	let started = 0;
 
 	// The home page's "Your task" card hands its text over in ?task=
 	onMount(() => {
+		started = Date.now();
 		const t = new URLSearchParams(window.location.search).get('task');
 		if (t && !message) message = t.slice(0, 2000);
 	});
@@ -23,20 +22,17 @@
 		event.preventDefault();
 		const form = event.currentTarget as HTMLFormElement;
 		if (!form.reportValidity()) return;
-		if (!key) {
-			error = `The form is not configured yet. Email me directly at ${site.email}.`;
-			return;
-		}
 		sending = true;
 		error = '';
 		try {
-			const data = new FormData(form);
-			data.append('access_key', key);
-			data.append('subject', `New project inquiry from ${data.get('name')}`);
-			data.append('from_name', 'aryaaji.com');
-			const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-			const json = await res.json();
-			if (!json.success) throw new Error(json.message);
+			const data = Object.fromEntries(new FormData(form));
+			const res = await fetch('/api/contact', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ ...data, botcheck: data.botcheck ? 'on' : '', started })
+			});
+			const json = await res.json().catch(() => ({}));
+			if (!res.ok || !json.ok) throw new Error(json.error || String(res.status));
 			await goto('/thank-you');
 		} catch {
 			error = `Your message didn’t send. Try again, or email ${site.email}.`;

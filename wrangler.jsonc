@@ -1,10 +1,10 @@
 {
 	// Deployed by Cloudflare Workers Builds (Git connected to this repo, branch main):
 	// build command `npm run build`, deploy command `npx wrangler deploy`.
-	// The build writes the prerendered site to ./build; worker/index.js serves it
-	// and redirects www.aryaaji.com to aryaaji.com.
-	// The contact form reads PUBLIC_WEB3FORMS_KEY at build time: set it under
-	// Workers & Pages > aryaaji > Settings > Build > Variables and secrets.
+	// The build writes the prerendered site to ./build; worker/index.js serves it,
+	// redirects www.aryaaji.com to aryaaji.com and handles the contact form at
+	// /api/contact. The form is emailed through Cloudflare Email Routing to
+	// CONTACT_TO, which must be a verified destination address in Email Routing.
 	"$schema": "https://unpkg.com/wrangler@4/config-schema.json",
 	"name": "aryaaji",
 	"main": "worker/index.js",
@@ -16,6 +16,10 @@
 		"not_found_handling": "404-page",
 		"html_handling": "auto-trailing-slash"
 	},
+	"send_email": [
+		{ "name": "EMAIL", "destination_address": "builtbyaji.dev@gmail.com" }
+	],
+	"vars": { "CONTACT_TO": "builtbyaji.dev@gmail.com" },
 	"workers_dev": true,
 	"preview_urls": true,
 	"routes": [
