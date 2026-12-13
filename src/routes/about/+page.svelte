@@ -52,7 +52,10 @@
 				<a class="btn ghost" href="/resume">Read the resume</a>
 			</p>
 		</div>
-		<img src="/img/arya-cutout.webp" alt="Pixel-art portrait of Arya Aji Kusuma" width="496" height="640" />
+		<span class="portrait">
+			<img src="/img/arya-cutout.webp" alt="Pixel-art portrait of Arya Aji Kusuma" width="724" height="719" />
+			<img class="portrait-color" src="/img/arya-cutout-color.webp" alt="" aria-hidden="true" width="724" height="719" loading="lazy" />
+		</span>
 	</div>
 </section>
 
@@ -71,14 +74,38 @@
 			align-items: start;
 		}
 	}
-	img {
+	.portrait {
+		position: relative;
+		display: block;
+		align-self: start;
 		max-width: 20rem;
 		background: var(--color-well);
 		border-radius: var(--r-panel);
 		padding-top: var(--space-xl);
 		-webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
 		mask-image: linear-gradient(to bottom, #000 85%, transparent);
+	}
+	.portrait img {
+		display: block;
+		width: 100%;
+		height: auto;
 		image-rendering: pixelated;
+	}
+	/* grayscale by default; the colour version fades in on hover */
+	.portrait .portrait-color {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		opacity: 0;
+		transition: opacity 400ms ease-out;
+	}
+	.portrait:hover .portrait-color {
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.portrait .portrait-color {
+			transition: none;
+		}
 	}
 	h2 {
 		font-size: var(--step-2);
