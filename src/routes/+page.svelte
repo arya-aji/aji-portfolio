@@ -3,6 +3,7 @@
 	import WorkCard from '$lib/components/WorkCard.svelte';
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import { services, rescueSteps, faq } from '$lib/data/services';
+	import { servicePages } from '$lib/data/servicePages';
 	import { testimonials } from '$lib/data/testimonials';
 	import { work } from '$lib/data/work';
 	import { site, bookingHref, ctaShort, ctaLong } from '$lib/site';
@@ -68,20 +69,21 @@
 			name: site.name,
 			url: site.url,
 			image: `${site.url}/img/arya-cutout.webp`,
-			jobTitle: 'Full-stack developer',
+			jobTitle: 'Next.js and Supabase developer',
+			description: 'Freelance full-stack developer in Jakarta who takes over, fixes and hardens Next.js and Supabase apps for small teams.',
 			email: `mailto:${site.email}`,
 			address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
 			alumniOf: { '@type': 'CollegeOrUniversity', name: 'Politeknik Statistika STIS' },
-			worksFor: { '@type': 'GovernmentOrganization', name: 'BPS-Statistics Indonesia', url: 'https://www.bps.go.id' },
-			knowsAbout: ['Full-stack web development', 'Data pipelines', 'Dashboards', 'Python automation', 'Chrome extension development', 'SvelteKit', 'Next.js', 'FastAPI', 'PostgreSQL', 'LLM integration'],
+			knowsAbout: ['Next.js', 'Supabase', 'Supabase row-level security', 'PostgreSQL', 'TypeScript', 'SvelteKit', 'Code audits', 'Web application security', 'Full-stack web development', 'Python automation', 'Chrome extension development'],
 			sameAs: [site.github, site.linkedin, site.upwork]
 		},
 		{
 			'@context': 'https://schema.org',
 			'@type': 'ProfessionalService',
 			'@id': `${site.url}/#service`,
-			name: 'Arya Aji Kusuma, freelance development',
-			url: site.url,
+			name: 'Arya Aji Kusuma, Next.js and Supabase development',
+			description: 'Takes over, fixes and hardens Next.js and Supabase apps: code audits, Supabase security audits and fixes for AI-built apps, in fixed-price milestones.',
+			url: `${site.url}/services`,
 			image: `${site.url}${site.ogImage}`,
 			founder: { '@id': `${site.url}/#person` },
 			areaServed: 'Worldwide',
@@ -89,15 +91,33 @@
 			hasOfferCatalog: {
 				'@type': 'OfferCatalog',
 				name: 'Services',
-				itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.pitch } }))
+				itemListElement: [
+					...servicePages.map((s) => ({ '@type': 'Offer', itemOffered: { '@id': `${site.url}/services/${s.slug}#service` } })),
+					...services
+						.filter((s) => s.id !== 'rescue')
+						.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.pitch } }))
+				]
 			}
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			'@id': `${site.url}/#website`,
+			name: site.name,
+			url: site.url,
+			publisher: { '@id': `${site.url}/#person` }
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'FAQPage',
+			mainEntity: faq.slice(0, 4).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
 		}
 	];
 </script>
 
 <Seo
-	title="Arya Aji Kusuma | I fix and harden Next.js and Supabase apps"
-	description="Freelance full-stack developer in Jakarta who takes over, fixes and hardens Next.js and Supabase apps for small teams. Audit in 3 days, fixed-price milestones, Upwork escrow."
+	title="Next.js and Supabase Developer for Hire | Arya Aji Kusuma"
+	description="Freelance Next.js and Supabase developer who takes over, fixes and hardens apps for small teams: code and Supabase security audits in 3 days, fixed-price milestones."
 	{jsonLd}
 />
 
@@ -178,7 +198,7 @@
 			<li class="row reveal" id={rescue.id}>
 				<span class="idx">01</span>
 				<div class="row-main">
-					<h3>{rescue.title}</h3>
+					<h3><a href="/services/nextjs-supabase-rescue">{rescue.title}</a></h3>
 					<ul class="points">
 						{#each rescue.examples as ex}<li>{ex}</li>{/each}
 					</ul>
@@ -187,7 +207,7 @@
 				<span class="when price"><strong>{site.auditPrice ? `From ${site.auditPrice}` : rescue.price}</strong><small>{rescue.timeline}</small></span>
 			</li>
 		</ol>
-		<p class="also reveal">Also available: {otherServices.map((o) => o.title.toLowerCase()).join(', ')}. <a href="/pricing">See prices</a></p>
+		<p class="also reveal">Focused audits: <a href="/services/supabase-security-audit">Supabase security audit</a> and <a href="/services/fix-ai-built-app">fixing apps built with Lovable, Bolt or v0</a>. Also available: {otherServices.map((o) => o.title.toLowerCase()).join(', ')}. <a href="/services">All services</a></p>
 	</div>
 </section>
 
@@ -576,6 +596,13 @@
 		color: var(--color-muted);
 		font-variant-numeric: tabular-nums;
 		padding-top: 0.4em;
+	}
+	.row-main h3 a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.row-main h3 a:hover {
+		text-decoration: underline;
 	}
 	.row-main h3 {
 		font-size: clamp(1.35rem, 1vw + 1rem, 1.85rem);
