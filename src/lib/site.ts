@@ -15,8 +15,12 @@ export const site = {
 	auditPrice: ''
 } as const;
 
-/** Where every "Book a free call" button points. */
+/** Where every call button points. */
 export const bookingHref = site.booking || '/#contact';
+
+/** Button words: "Book" only when a booking link exists, otherwise the buttons open the contact form. */
+export const ctaShort = site.booking ? 'Book a free call' : 'Request a free call';
+export const ctaLong = site.booking ? 'Book a free 20-minute call' : 'Request a free 20-minute call';
 
 // Anchors on the home page.
 export const nav = [

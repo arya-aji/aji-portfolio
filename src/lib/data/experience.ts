@@ -20,8 +20,8 @@ export const experience: Role[] = [
 		points: [
 			'Build full-stack web apps, data pipelines, automations and browser extensions for small teams, quoted per milestone through Upwork escrow.',
 			'Ongoing client engagement: manage an ERPNext setup, add items to the warehouse and keep records complete and the team’s workflow on track.',
-			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase that reached 300 active customers in its first 2 weeks.',
-			'Shipped MiniTube PiP, a Manifest V3 extension on the Chrome Web Store that pops YouTube into Picture-in-Picture in one click.'
+			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase that has 298 active users.',
+			'Shipped MiniTube PiP, a Manifest V3 extension rated 5 stars on the Chrome Web Store that pops YouTube into Picture-in-Picture in one click.'
 		],
 		tags: ['SvelteKit', 'Supabase', 'ERPNext', 'Manifest V3', 'Python'],
 		link: { label: 'Hire on Upwork', href: 'https://www.upwork.com/freelancers/aryaajik' }

@@ -6,7 +6,7 @@
 	import { testimonials } from '$lib/data/testimonials';
 	import { work } from '$lib/data/work';
 	import { experience } from '$lib/data/experience';
-	import { site, bookingHref } from '$lib/site';
+	import { site, bookingHref, ctaShort, ctaLong } from '$lib/site';
 	import { onMount } from 'svelte';
 
 	// Project filter, like the reference: All plus one chip per kind.
@@ -20,7 +20,7 @@
 
 	// Proof strip under the hero. Only facts that can be checked; add user counts here when they are confirmed.
 	const proof = [
-		{ big: '300', small: 'active Gerbang Dinas customers in its first 2 weeks' },
+		{ big: '298', small: 'active users on Gerbang Dinas, my live exam-practice SaaS' },
 		{ big: 'Since 2019', small: 'shipping production web apps, data pipelines and automations' },
 		{ big: '24 hours', small: 'to a fixed quote, paid per milestone through Upwork escrow' }
 	];
@@ -128,7 +128,7 @@
 			<p class="role" aria-label={roles[0]}><span aria-hidden="true">{typed}</span><span class="caret" aria-hidden="true"></span></p>
 			<p class="tag">Inherited a half-finished codebase, or an MVP that breaks once real users arrive? I find what’s broken, fix it in tested milestones and hand it back documented.</p>
 			<div class="hero-actions">
-				<a class="btn arrow" href={bookingHref}>Book a free 20-minute call</a>
+				<a class="btn arrow" href={bookingHref}>{ctaLong}</a>
 				<a class="btn ghost" href="#work">See case studies</a>
 				<a class="btn ghost" href="/resume">
 					<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -177,7 +177,7 @@
 						<ul class="points">
 							{#each s.examples as ex}<li>{ex}</li>{/each}
 						</ul>
-						{#if s.id === 'rescue'}<a class="btn sm arrow row-link" href={bookingHref}>Book a free call</a>{/if}
+						{#if s.id === 'rescue'}<a class="btn sm arrow row-link" href={bookingHref}>{ctaShort}</a>{/if}
 					</div>
 					<span class="when price"><strong>{s.id === 'rescue' && site.auditPrice ? `From ${site.auditPrice}` : s.price}</strong><small>{s.timeline}</small></span>
 				</li>
@@ -233,7 +233,7 @@
 			{#each testimonials as t}
 				<figure class="quote reveal">
 					<blockquote>“{t.quote}”</blockquote>
-					<figcaption><strong>{t.name}</strong> · {t.role}</figcaption>
+					<figcaption><strong>{t.name}</strong>{#if t.role} · {t.role}{/if}</figcaption>
 				</figure>
 			{/each}
 		</div>
@@ -326,7 +326,7 @@
 	<div class="container">
 		<p class="eyebrow">Contact</p>
 		<h2 id="contact-h" class="big reveal">Tell me what’s broken in your app.</h2>
-		<p class="contact-note">Book a free 20-minute call, or describe the problem below. I reply within 24 hours from Jakarta (UTC+7) with next steps or a fixed quote.</p>
+		<p class="contact-note">{site.booking ? 'Book a free 20-minute call, or describe the problem below.' : 'Describe the problem below and I will set up a free 20-minute call.'} I reply within 24 hours from Jakarta (UTC+7) with next steps or a fixed quote.</p>
 		{#if site.booking}<p class="contact-book"><a class="btn arrow" href={site.booking} rel="noopener" target="_blank">Book a free 20-minute call</a></p>{/if}
 		<div class="form-wrap">
 			<ContactForm compact secondary={{ label: 'Hire on Upwork', href: site.upwork }} />

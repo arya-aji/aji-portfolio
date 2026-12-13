@@ -79,8 +79,8 @@ export const services: Service[] = [
 
 export const steps = [
 	{
-		title: 'Book a free 20-minute call',
-		text: 'Or describe the problem in the form. Tell me what is broken or what you do by hand today; screenshots or a screen recording help most.'
+		title: 'Request a free 20-minute call',
+		text: 'Describe the problem in the form. Tell me what is broken or what you do by hand today; screenshots or a screen recording help most.'
 	},
 	{
 		title: 'Get a fixed quote',

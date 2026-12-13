@@ -30,7 +30,7 @@ export const work: Work[] = [
 		title: 'Gerbang Dinas',
 		kind: 'SaaS product',
 		year: '2026',
-		tagline: 'Live exam-practice SaaS with 300 active customers in its first 2 weeks',
+		tagline: 'Live exam-practice SaaS with 298 active users',
 		badge: 'Live',
 		summary:
 			'A mobile-first tryout platform that copies the real exam screen: server-controlled timer, flag-for-review, autosave, and scores per subtest against the passing grade.',
@@ -45,7 +45,7 @@ export const work: Work[] = [
 		stack: ['Astro', 'SvelteKit', 'Supabase', 'PostgreSQL', 'Midtrans', 'Cloudflare'],
 		links: [{ label: 'Open gerbangdinas.com', href: 'https://gerbangdinas.com' }],
 		outcome: [
-			'300 active customers in the first 2 weeks',
+			'298 active users, close to 300 within the first 2 weeks',
 			'Sized for 1,000 concurrent test-takers',
 			'Answer keys never reach the browser',
 			'First-year infra budget under Rp1 juta'
@@ -264,7 +264,7 @@ export const work: Work[] = [
 		title: 'MiniTube PiP',
 		kind: 'Browser extension',
 		year: '2026',
-		tagline: 'One-click Picture-in-Picture for YouTube, live on the Chrome Web Store',
+		tagline: 'One-click Picture-in-Picture for YouTube, rated 5 stars on the Chrome Web Store',
 		badge: 'Live',
 		summary:
 			'A Chrome extension that pops the current YouTube video into Chrome’s native Picture-in-Picture window with one click, so it keeps playing while you work.',
@@ -278,7 +278,7 @@ export const work: Work[] = [
 		},
 		stack: ['JavaScript', 'Manifest V3', 'Picture-in-Picture API'],
 		links: [{ label: 'Chrome Web Store', href: 'https://chromewebstore.google.com/detail/minitube-pip/nnaefjfojaokboaeojpidgacfpjihaoi' }],
-		outcome: ['One click to float a video', 'No extra player, no tracking'],
+		outcome: ['Rated 5 stars on the Chrome Web Store', 'One click to float a video', 'No extra player, no tracking'],
 		problem:
 			'Switching between a tutorial tab and an editor breaks concentration, and YouTube’s own Picture-in-Picture control is buried in a right-click menu.',
 		approach: [
