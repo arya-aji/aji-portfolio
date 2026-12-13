@@ -21,7 +21,7 @@ export type Work = {
 };
 
 // Ordered by focus: full-stack apps, data (BPS), automation, browser extensions.
-// featured: true marks the three case studies at the top of the home page.
+// featured: true marks the released, live products shown first on the home page.
 // Sourced from the READMEs and docs of github.com/arya-aji repositories.
 // Private repos and all BPS work get no GitHub link. BPS work is named; never mention the statistical publications.
 export const work: Work[] = [
@@ -30,7 +30,7 @@ export const work: Work[] = [
 		title: 'Gerbang Dinas',
 		kind: 'SaaS product',
 		year: '2026',
-		tagline: 'Live exam-practice SaaS, sized for 1,000 concurrent test-takers',
+		tagline: 'Live exam-practice SaaS with 300 active customers in its first 2 weeks',
 		badge: 'Live',
 		summary:
 			'A mobile-first tryout platform that copies the real exam screen: server-controlled timer, flag-for-review, autosave, and scores per subtest against the passing grade.',
@@ -45,6 +45,7 @@ export const work: Work[] = [
 		stack: ['Astro', 'SvelteKit', 'Supabase', 'PostgreSQL', 'Midtrans', 'Cloudflare'],
 		links: [{ label: 'Open gerbangdinas.com', href: 'https://gerbangdinas.com' }],
 		outcome: [
+			'300 active customers in the first 2 weeks',
 			'Sized for 1,000 concurrent test-takers',
 			'Answer keys never reach the browser',
 			'First-year infra budget under Rp1 juta'
@@ -108,7 +109,7 @@ export const work: Work[] = [
 			'A pnpm monorepo holds the Hono API, the Next.js dashboard and landing page, Fumadocs API reference and shared Drizzle schemas.',
 			'Deployed on a single VPS with PM2, with OAuth sign-in and Lemon Squeezy subscriptions.'
 		],
-		featured: true
+		featured: false
 	},
 	{
 		slug: 'cryptospike',

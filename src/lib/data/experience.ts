@@ -14,15 +14,16 @@ export const experience: Role[] = [
 	{
 		title: 'Freelance Full-Stack & Automation Developer',
 		org: 'Self-employed',
-		where: 'Remote · Clients worldwide',
+		where: 'Remote',
 		from: '2024',
 		to: 'Now',
 		points: [
 			'Build full-stack web apps, data pipelines, automations and browser extensions for small teams, quoted per milestone through Upwork escrow.',
-			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase with Midtrans checkout and AI-drafted, human-reviewed questions.',
-			'Shipped Recap Suite, an Electron studio that turns comic chapters into narrated videos with vision AI, text-to-speech and FFmpeg.'
+			'Ongoing client engagement: manage an ERPNext setup, add items to the warehouse and keep records complete and the team’s workflow on track.',
+			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase that reached 300 active customers in its first 2 weeks.',
+			'Shipped MiniTube PiP, a Manifest V3 extension on the Chrome Web Store that pops YouTube into Picture-in-Picture in one click.'
 		],
-		tags: ['SvelteKit', 'Supabase', 'Electron', 'Manifest V3', 'Python'],
+		tags: ['SvelteKit', 'Supabase', 'ERPNext', 'Manifest V3', 'Python'],
 		link: { label: 'Hire on Upwork', href: 'https://www.upwork.com/freelancers/aryaajik' }
 	},
 	{

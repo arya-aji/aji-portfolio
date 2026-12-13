@@ -10,7 +10,7 @@
 	import { onMount } from 'svelte';
 
 	// Project filter, like the reference: All plus one chip per kind.
-	// Three case studies first (featured), then the rest under a filter.
+	// Released, live products first (featured), then the rest under a filter.
 	const featured = work.filter((w) => w.featured);
 	const more = work.filter((w) => !w.featured);
 	const kindOrder = ['SaaS product', 'AI tool', 'Browser extension', 'Automation', 'Internal tools'];
@@ -20,7 +20,7 @@
 
 	// Proof strip under the hero. Only facts that can be checked; add user counts here when they are confirmed.
 	const proof = [
-		{ big: '1,000', small: 'concurrent test-takers Gerbang Dinas is sized for' },
+		{ big: '300', small: 'active Gerbang Dinas customers in its first 2 weeks' },
 		{ big: 'Since 2019', small: 'shipping production web apps, data pipelines and automations' },
 		{ big: '24 hours', small: 'to a fixed quote, paid per milestone through Upwork escrow' }
 	];
