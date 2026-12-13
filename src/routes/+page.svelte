@@ -2,22 +2,33 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import WorkCard from '$lib/components/WorkCard.svelte';
 	import ContactForm from '$lib/components/ContactForm.svelte';
-	import { services } from '$lib/data/services';
+	import { services, steps, faq } from '$lib/data/services';
+	import { testimonials } from '$lib/data/testimonials';
 	import { work } from '$lib/data/work';
-	import { experience, skills } from '$lib/data/experience';
-	import { site } from '$lib/site';
+	import { experience } from '$lib/data/experience';
+	import { site, bookingHref } from '$lib/site';
 	import { onMount } from 'svelte';
 
 	// Project filter, like the reference: All plus one chip per kind.
-	const kindOrder = ['SaaS product', 'AI tool', 'Internal tools', 'Automation', 'Browser extension'];
-	const kinds = ['All', ...kindOrder.filter((k) => work.some((w) => w.kind === k))];
+	// Three case studies first (featured), then the rest under a filter.
+	const featured = work.filter((w) => w.featured);
+	const more = work.filter((w) => !w.featured);
+	const kindOrder = ['SaaS product', 'AI tool', 'Browser extension', 'Automation', 'Internal tools'];
+	const kinds = ['All', ...kindOrder.filter((k) => more.some((w) => w.kind === k))];
 	let filter = $state('All');
-	const shown = $derived(filter === 'All' ? work : work.filter((w) => w.kind === filter));
+	const shown = $derived(filter === 'All' ? more : more.filter((w) => w.kind === filter));
+
+	// Proof strip under the hero. Only facts that can be checked; add user counts here when they are confirmed.
+	const proof = [
+		{ big: '1,000', small: 'concurrent test-takers Gerbang Dinas is sized for' },
+		{ big: 'Since 2019', small: 'shipping production web apps, data pipelines and automations' },
+		{ big: '24 hours', small: 'to a fixed quote, paid per milestone through Upwork escrow' }
+	];
 	const labels: Record<string, string> = { 'SaaS product': 'SaaS', 'AI tool': 'AI tools', 'Internal tools': 'Data', 'Browser extension': 'Extensions' };
 	const kindLabel = (k: string) => labels[k] ?? k;
 
 	// Rotating role under the giant name, typed with a caret.
-	const roles = ['Full-Stack Developer', 'Data Engineer', 'Automation Engineer', 'Extension Developer'];
+	const roles = ['Next.js + Supabase Developer', 'Full-Stack Developer', 'Automation Engineer'];
 	let typed = $state(roles[0]);
 	onMount(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -92,8 +103,8 @@
 </script>
 
 <Seo
-	title="Arya Aji Kusuma | Full-Stack, Data & Automation Developer"
-	description="Full-stack developer in Jakarta who builds web apps, data pipelines and dashboards, Python automations and browser extensions that remove repetitive work. Fixed quotes, Upwork escrow."
+	title="Arya Aji Kusuma | I fix and harden Next.js and Supabase apps"
+	description="Freelance full-stack developer in Jakarta who takes over, fixes and hardens Next.js and Supabase apps for small teams. Audit in 3 days, fixed-price milestones, Upwork escrow."
 	{jsonLd}
 />
 
@@ -118,9 +129,11 @@
 
 		<div class="hero-copy">
 			<p class="role" aria-label={roles[0]}><span aria-hidden="true">{typed}</span><span class="caret" aria-hidden="true"></span></p>
-			<p class="tag">If I have to do it twice, I build the tool.<br />Full-stack apps, data pipelines and automations for small teams.</p>
+			<p class="offer">I take over, fix and harden Next.js and Supabase apps for small teams.</p>
+			<p class="tag">Inherited a half-finished codebase, or an MVP that breaks once real users arrive? I find what’s broken, fix it in tested milestones and hand it back documented.</p>
 			<div class="hero-actions">
-				<a class="btn arrow" href="#contact">Let’s collaborate</a>
+				<a class="btn arrow" href={bookingHref}>Book a free 20-minute call</a>
+				<a class="btn ghost" href="#work">See case studies</a>
 				<a class="btn ghost" href="/resume">
 					<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
 					Resume
@@ -136,6 +149,147 @@
 	</div>
 </section>
 
+<!-- PROOF -->
+<section class="proof" aria-label="At a glance">
+	<div class="container">
+		<ul class="proof-list">
+			{#each proof as p}
+				<li class="reveal"><strong>{p.big}</strong><span>{p.small}</span></li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" aria-labelledby="svc-h">
+	<div class="container">
+		<header class="section-head reveal">
+			<div>
+				<p class="eyebrow">Services</p>
+				<h2 id="svc-h">Start with an audit. Fix only what matters.</h2>
+			</div>
+			<p>Most rescue jobs go wrong because nobody knows how bad things are. The audit tells you in writing before you commit to a bigger budget. Fixed quote within 24 hours, paid per milestone through Upwork escrow.</p>
+		</header>
+
+		<ol class="rows">
+			{#each services as s, i}
+				<li class="row reveal" id={s.id}>
+					<span class="idx">{String(i + 1).padStart(2, '0')}</span>
+					<div class="row-main">
+						<h3>{s.title}</h3>
+						<p class="org">{s.pitch}</p>
+						<ul class="points">
+							{#each s.examples as ex}<li>{ex}</li>{/each}
+						</ul>
+						{#if s.id === 'rescue'}<a class="btn sm arrow row-link" href={bookingHref}>Book a free call</a>{/if}
+					</div>
+					<span class="when price"><strong>{s.id === 'rescue' && site.auditPrice ? `From ${site.auditPrice}` : s.price}</strong><small>{s.timeline}</small></span>
+				</li>
+			{/each}
+		</ol>
+	</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="work" aria-labelledby="work-h">
+	<div class="container">
+		<header class="section-head reveal">
+			<div>
+				<p class="eyebrow">Case studies</p>
+				<h2 id="work-h">Products I built and run</h2>
+			</div>
+			<p>Built solo, from database to deployment, and still running. Each case study covers the problem, the approach and the decisions behind it.</p>
+		</header>
+
+		<div class="grid">
+			{#each featured as item (item.slug)}
+				<WorkCard {item} />
+			{/each}
+		</div>
+
+		<h3 class="more-h reveal">More projects</h3>
+
+		<div class="filters" role="group" aria-label="Filter projects">
+			{#each kinds as k}
+				<button type="button" class:on={filter === k} aria-pressed={filter === k} onclick={() => (filter = k)}>{kindLabel(k)}</button>
+			{/each}
+		</div>
+
+		<div class="grid">
+			{#each shown as item (item.slug)}
+				<WorkCard {item} />
+			{/each}
+		</div>
+	</div>
+</section>
+
+<!-- TESTIMONIALS (hidden until real quotes are added in $lib/data/testimonials.ts) -->
+{#if testimonials.length}
+<section class="section" id="testimonials" aria-labelledby="tst-h">
+	<div class="container">
+		<header class="section-head reveal">
+			<div>
+				<p class="eyebrow">Clients</p>
+				<h2 id="tst-h">What people say</h2>
+			</div>
+		</header>
+		<div class="quotes">
+			{#each testimonials as t}
+				<figure class="quote reveal">
+					<blockquote>“{t.quote}”</blockquote>
+					<figcaption><strong>{t.name}</strong> · {t.role}</figcaption>
+				</figure>
+			{/each}
+		</div>
+	</div>
+</section>
+{/if}
+
+<!-- PROCESS -->
+<section class="section" id="process" aria-labelledby="proc-h">
+	<div class="container">
+		<header class="section-head reveal">
+			<div>
+				<p class="eyebrow">Process</p>
+				<h2 id="proc-h">How a project runs</h2>
+			</div>
+			<p>No hourly surprises: scope, price and dates are agreed in writing before any work starts.</p>
+		</header>
+		<ol class="rows">
+			{#each steps as st, i}
+				<li class="row reveal">
+					<span class="idx">{String(i + 1).padStart(2, '0')}</span>
+					<div class="row-main">
+						<h3>{st.title}</h3>
+						<p class="org">{st.text}</p>
+					</div>
+					<span></span>
+				</li>
+			{/each}
+		</ol>
+	</div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" aria-labelledby="faq-h">
+	<div class="container">
+		<header class="section-head reveal">
+			<div>
+				<p class="eyebrow">FAQ</p>
+				<h2 id="faq-h">Questions clients ask</h2>
+			</div>
+		</header>
+		<div class="faq">
+			{#each faq as f}
+				<details class="reveal">
+					<summary>{f.q}</summary>
+					<p>{f.a}</p>
+				</details>
+			{/each}
+		</div>
+	</div>
+</section>
+
 <!-- EXPERIENCE -->
 <section class="section" id="experience" aria-labelledby="exp-h">
 	<div class="container">
@@ -144,7 +298,7 @@
 				<p class="eyebrow">Experience</p>
 				<h2 id="exp-h">Where I’ve worked</h2>
 			</div>
-			<p>Civil servant at BPS-Statistics Indonesia since 2019, building the internal tools and automations the office runs on. Freelance products and client work on the side.</p>
+			<p>Building production software since 2019. Freelance products and client work run alongside my day job.</p>
 		</header>
 
 		<ol class="rows">
@@ -171,89 +325,13 @@
 	</div>
 </section>
 
-<!-- PROJECTS -->
-<section class="section" id="work" aria-labelledby="work-h">
-	<div class="container">
-		<header class="section-head reveal">
-			<div>
-				<p class="eyebrow">Projects</p>
-				<h2 id="work-h">Things I’ve built</h2>
-			</div>
-			<p>From a live tryout SaaS to a computer-vision pipeline and an AI video studio: {work.length} projects pulled from my GitHub.</p>
-		</header>
-
-		<div class="filters" role="group" aria-label="Filter projects">
-			{#each kinds as k}
-				<button type="button" class:on={filter === k} aria-pressed={filter === k} onclick={() => (filter = k)}>{kindLabel(k)}</button>
-			{/each}
-		</div>
-
-		<div class="grid">
-			{#each shown as item (item.slug)}
-				<WorkCard {item} />
-			{/each}
-		</div>
-	</div>
-</section>
-
-<!-- SERVICES -->
-<section class="section" id="services" aria-labelledby="svc-h">
-	<div class="container">
-		<header class="section-head reveal">
-			<div>
-				<p class="eyebrow">Services</p>
-				<h2 id="svc-h">What I can build for you</h2>
-			</div>
-			<p>Fixed quote within 24 hours. Paid per milestone through Upwork escrow, released only after you test it.</p>
-		</header>
-
-		<ol class="rows">
-			{#each services as s, i}
-				<li class="row reveal" id={s.id}>
-					<span class="idx">{String(i + 1).padStart(2, '0')}</span>
-					<div class="row-main">
-						<h3>{s.title}</h3>
-						<p class="org">{s.pitch}</p>
-						<ul class="points">
-							{#each s.examples as ex}<li>{ex}</li>{/each}
-						</ul>
-					</div>
-					<span class="when price"><strong>{s.price}</strong><small>{s.timeline}</small></span>
-				</li>
-			{/each}
-		</ol>
-	</div>
-</section>
-
-<!-- SKILLS -->
-<section class="section" id="skills" aria-labelledby="skills-h">
-	<div class="container">
-		<header class="section-head reveal">
-			<div>
-				<p class="eyebrow">Skills</p>
-				<h2 id="skills-h">Technical expertise</h2>
-			</div>
-			<p>The tools I reach for, grouped by the job they do.</p>
-		</header>
-		<div class="skills">
-			{#each skills as g}
-				<div class="skill reveal">
-					<h3>{g.group}</h3>
-					<ul class="tag-list">
-						{#each g.items as t}<li>{t}</li>{/each}
-					</ul>
-				</div>
-			{/each}
-		</div>
-	</div>
-</section>
-
 <!-- CONTACT -->
 <section class="section contact" id="contact" aria-labelledby="contact-h">
 	<div class="container">
 		<p class="eyebrow">Contact</p>
-		<h2 id="contact-h" class="big reveal">Let’s automate the boring part together.</h2>
-		<p class="contact-note">Open to freelance projects: full-stack web apps, data pipelines and dashboards, automation and browser extensions. Tell me the chore you repeat; I reply within 24 hours from Jakarta (UTC+7).</p>
+		<h2 id="contact-h" class="big reveal">Tell me what’s broken in your app.</h2>
+		<p class="contact-note">Book a free 20-minute call, or describe the problem below. I reply within 24 hours from Jakarta (UTC+7) with next steps or a fixed quote.</p>
+		{#if site.booking}<p class="contact-book"><a class="btn arrow" href={site.booking} rel="noopener" target="_blank">Book a free 20-minute call</a></p>{/if}
 		<div class="form-wrap">
 			<ContactForm compact secondary={{ label: 'Hire on Upwork', href: site.upwork }} />
 		</div>
@@ -261,6 +339,107 @@
 </section>
 
 <style>
+	/* Proof strip */
+	.proof {
+		border-block: 1px solid var(--color-rule);
+		padding-block: var(--space-xl);
+	}
+	.proof-list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.proof-list li {
+		display: grid;
+		gap: var(--space-2xs);
+	}
+	.proof-list strong {
+		font-family: var(--font-display);
+		font-weight: 900;
+		font-size: clamp(1.75rem, 2vw + 1rem, 2.75rem);
+		letter-spacing: -0.03em;
+		line-height: 1;
+	}
+	.proof-list span {
+		color: var(--color-muted);
+		font-size: var(--text-sm);
+		max-width: 32ch;
+	}
+	@media (max-width: 48rem) {
+		.proof-list {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* Hero offer line */
+	.offer {
+		margin-top: var(--space-md);
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: clamp(1.15rem, 0.6vw + 1rem, 1.45rem);
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+		color: var(--color-ink);
+	}
+
+	.more-h {
+		margin: var(--space-2xl) 0 var(--space-xl);
+		font-size: var(--text-title);
+	}
+
+	/* Testimonials */
+	.quotes {
+		display: grid;
+		gap: var(--space-lg);
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+	}
+	.quote {
+		margin: 0;
+		padding-left: var(--space-md);
+		border-left: 2px solid var(--color-ink);
+	}
+	.quote blockquote {
+		margin: 0 0 var(--space-sm);
+		font-size: var(--text-lead);
+		line-height: 1.5;
+	}
+	.quote figcaption {
+		color: var(--color-muted);
+		font-size: var(--text-sm);
+	}
+
+	/* FAQ */
+	.faq {
+		max-width: 64rem;
+		border-top: 1px solid var(--color-rule);
+	}
+	.faq details {
+		border-bottom: 1px solid var(--color-rule);
+	}
+	.faq summary {
+		cursor: pointer;
+		padding-block: var(--space-lg);
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: var(--text-lg);
+		letter-spacing: -0.015em;
+	}
+	.faq summary:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+	.faq details p {
+		margin: 0 0 var(--space-lg);
+		max-width: 64ch;
+		color: var(--color-ink-2);
+	}
+	.contact-book {
+		margin-top: var(--space-lg);
+	}
+
 	/* ---------- Hero ---------- */
 	.hero {
 		position: relative;
@@ -606,25 +785,6 @@
 		}
 	}
 
-	/* Skills */
-	.skills {
-		display: grid;
-		gap: var(--space-lg);
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-	}
-	.skill {
-		padding: var(--space-lg);
-		border: 1px solid var(--color-rule);
-		border-radius: var(--radius-card);
-	}
-	.skill h3 {
-		font-size: var(--text-md);
-		font-family: var(--font-body);
-		font-weight: 700;
-		letter-spacing: 0;
-		font-variation-settings: normal;
-		margin-bottom: var(--space-md);
-	}
 
 	/* Contact */
 	.contact {

@@ -34,12 +34,8 @@ export const experience: Role[] = [
 		points: [
 			'Turned spreadsheet-heavy reporting into 5+ validated web apps, making reports about 40% faster.',
 			'Wrote scheduled Python jobs that remove 15+ hours a week of copy-paste and reshaping.',
-			'Shipped geospatial monitoring dashboards used by 200+ field officers, and retired paid software worth about $12,000 a year.',
-			'Added LLM steps that automate about 80% of routine drafting and metadata classification, with a human reviewing.',
-			'Built a computer-vision pipeline that straightens, enhances and OCRs photographed field maps, and Playwright bots that replace manual form entry.'
 		],
-		tags: ['Python', 'FastAPI', 'OpenCV', 'Playwright', 'PostgreSQL', 'LLM APIs'],
-		link: { label: 'Read the case study', href: '/projects/internal-reporting-tools' }
+		tags: ['Python', 'FastAPI', 'OpenCV', 'Playwright', 'PostgreSQL', 'LLM APIs']
 	},
 	{
 		title: 'D4 Applied Statistics',

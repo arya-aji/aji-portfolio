@@ -21,6 +21,7 @@ export type Work = {
 };
 
 // Ordered by focus: full-stack apps, data (BPS), automation, browser extensions.
+// featured: true marks the three case studies at the top of the home page.
 // Sourced from the READMEs and docs of github.com/arya-aji repositories.
 // Private repos and all BPS work get no GitHub link. BPS work is named; never mention the statistical publications.
 export const work: Work[] = [
@@ -29,7 +30,7 @@ export const work: Work[] = [
 		title: 'Gerbang Dinas',
 		kind: 'SaaS product',
 		year: '2026',
-		tagline: 'CAT-style tryouts for CPNS, service schools and TKA',
+		tagline: 'Live exam-practice SaaS, sized for 1,000 concurrent test-takers',
 		badge: 'Live',
 		summary:
 			'A mobile-first tryout platform that copies the real exam screen: server-controlled timer, flag-for-review, autosave, and scores per subtest against the passing grade.',
@@ -83,14 +84,14 @@ export const work: Work[] = [
 			'An FFmpeg compositor for 16:9 or 9:16, 24 to 60 fps, camera motion, background music, subtitles and a CapCut-ready export.',
 			'Local-first by design: projects stay on disk, interrupted jobs resume, and keys are stored with the operating system’s safeStorage.'
 		],
-		featured: true
+		featured: false
 	},
 	{
 		slug: 'grambox',
 		title: 'Grambox',
 		kind: 'SaaS product',
 		year: '2026',
-		tagline: 'Cached-first JSON API for Instagram profiles, posts and reels',
+		tagline: 'Instagram data API that answers repeat calls from cache',
 		badge: 'API',
 		summary:
 			'A Hono REST API over SQLite and a Python Instaloader service, with scheduled refreshes, a Next.js dashboard, API docs and Lemon Squeezy billing.',
@@ -207,7 +208,7 @@ export const work: Work[] = [
 			'The recognised code is validated against the master list, and anything uncertain goes to a human review screen.',
 			'A second geo worker prepares georeferenced output, and the whole stack ships with Docker Compose.'
 		],
-		featured: true
+		featured: false
 	},
 	{
 		slug: 'business-geocoder',
@@ -262,7 +263,7 @@ export const work: Work[] = [
 		title: 'MiniTube PiP',
 		kind: 'Browser extension',
 		year: '2026',
-		tagline: 'One-click Picture-in-Picture for YouTube',
+		tagline: 'One-click Picture-in-Picture for YouTube, live on the Chrome Web Store',
 		badge: 'Live',
 		summary:
 			'A Chrome extension that pops the current YouTube video into Chrome’s native Picture-in-Picture window with one click, so it keeps playing while you work.',
@@ -283,7 +284,7 @@ export const work: Work[] = [
 			'A single toolbar action that finds the playing YouTube video and hands it to Chrome’s native Picture-in-Picture window, always on top.',
 			'No custom player and no data collection: it only asks for the permissions it needs.'
 		],
-		featured: false
+		featured: true
 	}
 ];
 

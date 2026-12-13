@@ -1,0 +1,19 @@
+{
+	// Static site on Cloudflare Workers (assets only, no Worker script).
+	// `npm run build` writes the prerendered site to ./build; `wrangler deploy` uploads it.
+	"$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+	"name": "aryaaji",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./build",
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash"
+	},
+	"workers_dev": true,
+	"preview_urls": true
+	// Cutover to the real domain (only after the DNS records that point at GitHub Pages are removed):
+	// "routes": [
+	// 	{ "pattern": "aryaaji.com", "custom_domain": true },
+	// 	{ "pattern": "www.aryaaji.com", "custom_domain": true }
+	// ]
+}

@@ -7,8 +7,22 @@ export type Service = {
 	price: string;
 };
 
-// Order is the focus order: full-stack, data, automation, then browser extensions.
+// Order is the focus order: the Next.js + Supabase rescue first, then full-stack, data, automation, browser extensions.
+// The rescue price comes from site.auditPrice so it can stay empty until it is decided.
 export const services: Service[] = [
+	{
+		id: 'rescue',
+		title: 'Next.js and Supabase rescue',
+		pitch:
+			'Inherited an app the last developer left half-done, or an MVP that starts breaking once real users arrive? I audit it first, then fix what matters in small tested milestones.',
+		examples: [
+			'Audit in 3 days: row-level security, auth, keys and secrets, slow queries, error handling',
+			'A written report with a prioritised fix list and estimates, yours to keep',
+			'Fixes as fixed-price milestones, with tests around what was broken and notes your team can maintain'
+		],
+		timeline: 'Audit in 3 days',
+		price: 'Fixed price'
+	},
 	{
 		id: 'fullstack',
 		title: 'Full-stack web apps',
@@ -65,8 +79,8 @@ export const services: Service[] = [
 
 export const steps = [
 	{
-		title: 'Describe the task',
-		text: 'Tell me what you do by hand today and how often. Screenshots or a screen recording help most.'
+		title: 'Book a free 20-minute call',
+		text: 'Or describe the problem in the form. Tell me what is broken or what you do by hand today; screenshots or a screen recording help most.'
 	},
 	{
 		title: 'Get a fixed quote',
@@ -79,5 +93,28 @@ export const steps = [
 	{
 		title: 'Receive the handover',
 		text: 'Source code, a short guide and, for extensions, a Chrome Web Store-ready package.'
+	}
+];
+
+export const faq = [
+	{
+		q: 'What stack do you work in?',
+		a: 'Mainly Next.js, SvelteKit and TypeScript on Supabase and PostgreSQL. I also work in Astro, Hono and Python (FastAPI), and ship to Cloudflare, Vercel or a VPS.'
+	},
+	{
+		q: 'Can you take over code someone else wrote?',
+		a: 'Yes, that is the main thing I do. The audit is how I learn the codebase before promising anything, so you know the real state of the app before you commit to a bigger budget.'
+	},
+	{
+		q: 'You are in Jakarta. How do we work together?',
+		a: 'Async first, with a written update at every milestone. Calls are scheduled after 18:00 WIB (UTC+7), which is midday in Europe and morning on the US East Coast.'
+	},
+	{
+		q: 'Do you offer urgent or on-call support?',
+		a: 'No. I work in planned milestones and take a small number of projects at a time, so each one gets proper attention.'
+	},
+	{
+		q: 'How do payments work?',
+		a: 'Through Upwork escrow, per milestone. Money is released only after you have tested and approved the work.'
 	}
 ];
