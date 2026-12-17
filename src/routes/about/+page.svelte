@@ -25,7 +25,7 @@
 				daily.
 			</p>
 			<p>
-				Since 2024 I’ve also built my own products. <a href="/projects/gerbang-dinas">Gerbang Dinas</a> is a
+				Since 2024 I’ve also built my own products. My <a href="/projects/exam-practice-saas">exam-practice SaaS</a> is a
 				CAT-style tryout platform for civil-service and service-school applicants.
 				<a href="/projects/recap-suite">Recap Suite</a> is a desktop studio that turns comic chapters into narrated
 				videos. Building products end to end, payments included, keeps me honest about what clients actually

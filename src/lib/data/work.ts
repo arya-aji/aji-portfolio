@@ -26,8 +26,8 @@ export type Work = {
 // Private repos get no GitHub link. Do not name the employer or its projects; never mention the statistical publications.
 export const work: Work[] = [
 	{
-		slug: 'gerbang-dinas',
-		title: 'Gerbang Dinas',
+		slug: 'exam-practice-saas',
+		title: 'Exam-practice SaaS',
 		kind: 'SaaS product',
 		year: '2026',
 		tagline: 'Live exam-practice SaaS with 298 active users',
@@ -35,15 +35,15 @@ export const work: Work[] = [
 		summary:
 			'A mobile-first tryout platform that copies the real exam screen: server-controlled timer, flag-for-review, autosave, and scores per subtest against the passing grade.',
 		description:
-			'Gerbang Dinas (gerbangdinas.com), a mobile-first CAT tryout platform for CPNS, service-school and TKA applicants, built with Astro, SvelteKit and Supabase.',
+			'A mobile-first CAT tryout platform for CPNS, service-school and TKA applicants, built with Astro, SvelteKit and Supabase.',
 		image: {
-			src: '/img/gerbang-dinas.webp',
-			alt: 'Gerbang Dinas landing page: “Coba tryout SKD gratis, di layar seperti hari-H” above a participant card to start a free CPNS or Kedinasan tryout.',
+			src: '/img/exam-practice-saas.webp',
+			alt: 'Landing page of the exam-practice SaaS: “Coba tryout SKD gratis, di layar seperti hari-H” above a participant card to start a free CPNS or Kedinasan tryout.',
 			width: 800,
 			height: 506
 		},
 		stack: ['Astro', 'SvelteKit', 'Supabase', 'PostgreSQL', 'Midtrans', 'Cloudflare'],
-		links: [{ label: 'Open gerbangdinas.com', href: 'https://gerbangdinas.com' }],
+		links: [],
 		outcome: [
 			'298 active users, close to 300 within the first 2 weeks',
 			'Sized for 1,000 concurrent test-takers',

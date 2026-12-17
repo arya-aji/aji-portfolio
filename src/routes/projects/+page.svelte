@@ -7,7 +7,7 @@
 
 <Seo
 	title="Projects: SaaS, AI tools and browser extensions"
-	description="Case studies from Arya Aji Kusuma: Gerbang Dinas, a live exam-practice SaaS with 298 active users; MiniTube PiP, a 5-star Chrome extension; and SaaS and AI side projects."
+	description="Case studies from Arya Aji Kusuma: a live exam-practice SaaS with 298 active users; MiniTube PiP, a 5-star Chrome extension; and SaaS and AI side projects."
 />
 
 <section class="wrap page">

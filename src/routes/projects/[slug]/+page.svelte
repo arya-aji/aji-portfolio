@@ -20,7 +20,7 @@
 						applicationCategory:
 							item.kind === 'Browser extension'
 								? 'BrowserApplication'
-								: item.slug === 'gerbang-dinas'
+								: item.slug === 'exam-practice-saas'
 									? 'EducationalApplication'
 									: item.kind === 'AI tool'
 										? 'MultimediaApplication'

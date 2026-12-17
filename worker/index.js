@@ -15,6 +15,10 @@ export default {
 			url.protocol = 'https:';
 			return Response.redirect(url.toString(), 301);
 		}
+		// The exam-practice SaaS case study moved here when its product name came off the site.
+		if (url.pathname.replace(/\/$/, '') === '/projects/gerbang-dinas') {
+			return Response.redirect(`${url.origin}/projects/exam-practice-saas`, 301);
+		}
 		if (url.pathname === '/api/contact') return handleContact(request, env);
 		const res = await env.ASSETS.fetch(request);
 		if (url.hostname !== CANONICAL_HOST) {
