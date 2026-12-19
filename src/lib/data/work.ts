@@ -63,31 +63,6 @@ export const work: Work[] = [
 		featured: true
 	},
 	{
-		slug: 'recap-suite',
-		title: 'Recap Suite',
-		kind: 'AI tool',
-		year: '2026',
-		tagline: 'Desktop studio that turns comic chapters into narrated recap videos',
-		badge: 'Desktop',
-		summary:
-			'A local-first Electron app: detect and order comic panels, let a vision model describe each scene, write the narration, voice it, and render the video with FFmpeg.',
-		description:
-			'Recap Suite, a local-first Electron studio that detects comic panels, writes narration with vision AI, generates voice-over and renders recap videos with FFmpeg.',
-		stack: ['Electron', 'TypeScript', 'ONNX', 'FFmpeg', 'OpenAI · Gemini · Claude', 'Edge-TTS · Kokoro'],
-		links: [],
-		outcome: ['Three AI providers, one interface', '16:9 or 9:16, up to 4K', 'API keys encrypted by the OS'],
-		problem:
-			'Recap creators spend hours per chapter slicing panels, writing narration, recording voice and lining it all up in an editor, and most tools for the job are cloud services that lock their work in.',
-		approach: [
-			'Webtoon gutter splitting and recursive manga panel detection, with right-to-left or left-to-right ordering and manual crop when detection misses.',
-			'Vision adapters for OpenAI, Gemini and Anthropic behind one contract: structured scene analysis, a reusable character cast, narration and per-panel rerun.',
-			'Batch text-to-speech through Edge-TTS, a local Kokoro model or OpenAI, with an audio cache so nothing is generated twice.',
-			'An FFmpeg compositor for 16:9 or 9:16, 24 to 60 fps, camera motion, background music, subtitles and a CapCut-ready export.',
-			'Local-first by design: projects stay on disk, interrupted jobs resume, and keys are stored with the operating system’s safeStorage.'
-		],
-		featured: false
-	},
-	{
 		slug: 'grambox',
 		title: 'Grambox',
 		kind: 'SaaS product',
