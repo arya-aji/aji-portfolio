@@ -30,8 +30,7 @@
 				<p class="when">Self-employed, remote. 2024 to now</p>
 				<ul>
 					<li><strong>Full-stack:</strong> built and run Gerbang Dinas (gerbangdinas.com), a CAT-style tryout platform on SvelteKit and Supabase with Midtrans checkout and human-reviewed AI questions.</li>
-					<li><strong>Full-stack:</strong> built Grambox, a cached-first Instagram JSON API (Hono, SQLite, Python).</li>
-					<li><strong>Data and automation:</strong> deliver data pipelines, dashboards and Python automations for clients through Upwork, quoted per milestone.</li>
+					<li><strong>Client work:</strong> manage an ERPNext setup for an ongoing client, keeping warehouse items and records complete and the team’s workflow on track.</li>
 					<li><strong>Browser extensions:</strong> published MiniTube PiP on the Chrome Web Store, a one-click Picture-in-Picture extension for YouTube.</li>
 				</ul>
 			</section>
