@@ -8,6 +8,8 @@ const config = {
 		runes: true
 	},
 	kit: {
+		// Absolute asset URLs, so the 404 page also loads its CSS at nested addresses like /projects/missing.
+		paths: { relative: false },
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
