@@ -6,8 +6,8 @@
 </script>
 
 <Seo
-	title="Projects: SaaS, AI tools and browser extensions"
-	description="Case studies from Arya Aji Kusuma: Gerbang Dinas, a live exam-practice SaaS with 298 active users; MiniTube PiP, a 5-star Chrome extension; and SaaS and AI side projects."
+	title="Projects: a live SaaS and a Chrome extension"
+	description="Case studies from Arya Aji Kusuma: Gerbang Dinas, a live exam-practice SaaS with 298 active users; and MiniTube PiP, a 5-star Chrome extension."
 />
 
 <section class="wrap page">
@@ -15,8 +15,7 @@
 		<p class="eyebrow">Projects</p>
 		<h1>Things I’ve built</h1>
 		<p class="lede">
-			Things I’ve shipped, from a live exam-practice SaaS and a Chrome extension to SaaS and AI side
-			projects.
+			Products I’ve shipped and still run: a live exam-practice SaaS and a Chrome extension.
 		</p>
 	</header>
 	<div class="grid">
