@@ -25,7 +25,7 @@
 									: item.kind === 'AI tool'
 										? 'MultimediaApplication'
 										: 'BusinessApplication',
-						operatingSystem: item.kind === 'Browser extension' ? 'Chrome' : item.slug === 'recap-suite' ? 'Windows' : 'Web'
+						operatingSystem: item.kind === 'Browser extension' ? 'Chrome' : 'Web'
 					}),
 			author: { '@type': 'Person', name: site.name, url: site.url }
 		},
