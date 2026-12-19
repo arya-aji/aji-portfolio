@@ -6,7 +6,7 @@ Key facts:
 - Name: Arya Aji Kusuma (also "Aji")
 - Focus: Next.js, Supabase, PostgreSQL, TypeScript, SvelteKit
 - How projects start: a short audit (about 3 days), then fixed-price, tested milestones
-- Own products: Gerbang Dinas, an exam-practice SaaS with 298 active users on Supabase with row-level security; MiniTube PiP, a Chrome extension rated 5 stars
+- Own products: an exam-practice SaaS with 298 active users on Supabase with row-level security; MiniTube PiP, a Chrome extension rated 5 stars
 - Contact: hello@aryaaji.com or the form at https://aryaaji.com/contact (reply within 24 hours)
 - Hire on Upwork: https://www.upwork.com/freelancers/aryaajik
 
@@ -19,7 +19,7 @@ Key facts:
 
 ## Work
 
-- [Gerbang Dinas case study](https://aryaaji.com/projects/gerbang-dinas)
+- [Exam-practice SaaS case study](https://aryaaji.com/projects/exam-practice-saas)
 - [MiniTube PiP case study](https://aryaaji.com/projects/minitube-pip)
 - [All projects](https://aryaaji.com/projects)
 

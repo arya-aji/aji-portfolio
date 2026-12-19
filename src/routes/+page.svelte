@@ -16,7 +16,7 @@
 
 	// Proof strip under the hero. Only facts that can be checked; add user counts here when they are confirmed.
 	const proof = [
-		{ big: '298', small: 'active users on Gerbang Dinas, my live exam-practice SaaS' },
+		{ big: '298', small: 'active users on my live exam-practice SaaS' },
 		{ big: '5 stars', small: 'for MiniTube PiP on the Chrome Web Store' },
 		{ big: '24 hours', small: 'to a fixed quote, paid per milestone through Upwork escrow' }
 	];

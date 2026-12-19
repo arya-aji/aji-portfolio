@@ -24,7 +24,7 @@
 				a small number of freelance projects.
 			</p>
 			<p>
-				Since 2024 I’ve also built my own products. <a href="/projects/gerbang-dinas">Gerbang Dinas</a> is a
+				Since 2024 I’ve also built my own products. My <a href="/projects/exam-practice-saas">exam-practice SaaS</a> is a
 				CAT-style tryout platform for civil-service and service-school applicants.
 				AI drafts new practice questions there, and none goes live until a person reviews it. Building products end to end, payments included, keeps me honest about what clients actually
 				need.

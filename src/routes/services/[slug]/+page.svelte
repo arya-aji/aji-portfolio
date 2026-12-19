@@ -70,7 +70,7 @@
 
 		<h2>Proof</h2>
 		<p>
-			I built and run <a href="/projects/gerbang-dinas">Gerbang Dinas</a>, an exam-practice SaaS with 298 active users on
+			I built and run <a href="/projects/exam-practice-saas">an exam-practice SaaS</a> with 298 active users on
 			Supabase and PostgreSQL with row-level security, and <a href="/projects/minitube-pip">MiniTube PiP</a>, a Chrome
 			extension rated 5 stars on the Chrome Web Store.
 		</p>
