@@ -27,14 +27,13 @@ export const experience: Role[] = [
 		link: { label: 'Hire on Upwork', href: 'https://www.upwork.com/freelancers/aryaajik' }
 	},
 	{
-		title: 'Computer Specialist (Pranata Komputer)',
+		title: 'Computer Specialist',
 		org: 'Public sector, Jakarta',
 		where: 'Jakarta · On-site',
 		from: '2019',
 		to: 'Now',
 		points: [
-			'Turned spreadsheet-heavy reporting into 5+ validated web apps, making reports about 40% faster.',
-			'Wrote scheduled Python jobs that remove 15+ hours a week of copy-paste and reshaping.',
+			'Build and maintain in-house web apps and automations.'
 		],
 		tags: ['Python', 'FastAPI', 'OpenCV', 'Playwright', 'PostgreSQL', 'LLM APIs']
 	},
