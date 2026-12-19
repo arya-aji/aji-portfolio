@@ -30,20 +30,17 @@
 				<p class="when">Self-employed, remote. 2024 to now</p>
 				<ul>
 					<li><strong>Full-stack:</strong> built and run a CAT-style tryout SaaS on SvelteKit and Supabase with Midtrans checkout and human-reviewed AI questions.</li>
-					<li><strong>Full-stack:</strong> built Recap Suite, an Electron studio that turns comic chapters into narrated videos with vision AI, text-to-speech and FFmpeg, and Grambox, a cached-first Instagram JSON API (Hono, SQLite, Python).</li>
+					<li><strong>Full-stack:</strong> built Grambox, a cached-first Instagram JSON API (Hono, SQLite, Python).</li>
 					<li><strong>Data and automation:</strong> deliver data pipelines, dashboards and Python automations for clients through Upwork, quoted per milestone.</li>
 					<li><strong>Browser extensions:</strong> published MiniTube PiP on the Chrome Web Store, a one-click Picture-in-Picture extension for YouTube.</li>
 				</ul>
 			</section>
 
 			<section class="job">
-				<h3>Computer Specialist (Pranata Komputer Ahli Pertama)</h3>
+				<h3>Computer Specialist</h3>
 				<p class="when">Public sector, Jakarta. 2019 to now</p>
 				<ul>
-					<li><strong>Full-stack:</strong> built 5+ web apps used across units, making reporting about 40% faster, and replaced paid software with open-source builds, saving about $12,000 a year in licences.</li>
-					<li><strong>Data:</strong> delivered geospatial monitoring dashboards used by 200+ field officers, and a computer-vision pipeline (FastAPI, OpenCV, OCR) that straightens and indexes photographed field maps.</li>
-					<li><strong>Automation:</strong> wrote Python jobs and Playwright bots that remove 15+ hours a week of repetitive data entry and processing, plus an offline geocoder for business addresses.</li>
-					<li><strong>AI:</strong> integrated LLM APIs that automate about 80% of routine content and metadata classification, with human review.</li>
+					<li>Build and maintain in-house web apps and automations.</li>
 				</ul>
 			</section>
 

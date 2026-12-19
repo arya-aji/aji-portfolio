@@ -18,17 +18,15 @@
 				have to do something twice, I’d rather build a tool that does it.
 			</p>
 			<p>
-				I studied applied statistics at Politeknik Statistika STIS, then spent the following years building
-				in-house software in the public sector in Jakarta, where I work as a civil servant. Most of that work came down to one habit: noticing
-				what people repeat every week and making it disappear. That produced five internal web apps, a set of
-				Python jobs that save analysts more than 15 hours a week, and dashboards that 200+ field officers use
-				daily.
+				I studied applied statistics at Politeknik Statistika STIS. By day I work in the public sector in
+				Jakarta, building in-house software. Most of that work comes down to one habit: noticing what people
+				repeat every week and making it disappear. Outside of that, I build and run my own products and take on
+				a small number of freelance projects.
 			</p>
 			<p>
 				Since 2024 I’ve also built my own products. My <a href="/projects/exam-practice-saas">exam-practice SaaS</a> is a
 				CAT-style tryout platform for civil-service and service-school applicants.
-				<a href="/projects/recap-suite">Recap Suite</a> is a desktop studio that turns comic chapters into narrated
-				videos. Building products end to end, payments included, keeps me honest about what clients actually
+				AI drafts new practice questions there, and none goes live until a person reviews it. Building products end to end, payments included, keeps me honest about what clients actually
 				need.
 			</p>
 

@@ -209,7 +209,7 @@
 				<span class="when price"><strong>{site.auditPrice ? `From ${site.auditPrice}` : rescue.price}</strong><small>{rescue.timeline}</small></span>
 			</li>
 		</ol>
-		<p class="also reveal">Focused audits: <a href="/services/supabase-security-audit">Supabase security audit</a> and <a href="/services/fix-ai-built-app">fixing apps built with Lovable, Bolt or v0</a>. Also available: {otherServices.map((o) => o.title.toLowerCase()).join(', ')}. <a href="/services">All services</a></p>
+		<p class="also reveal">Focused audits: <a href="/services/supabase-security-audit">Supabase security audit</a> and <a href="/services/fix-ai-built-app">fixing apps built with Lovable, Bolt or v0</a>. Also available: {otherServices.map((o) => o.title.toLowerCase()).join(', ')}. AI features with a human check, like AI-drafted content that goes live only after review. <a href="/services">All services</a></p>
 	</div>
 </section>
 
