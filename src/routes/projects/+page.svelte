@@ -7,7 +7,7 @@
 
 <Seo
 	title="Projects: a live SaaS and a Chrome extension"
-	description="Case studies from Arya Aji Kusuma: a live exam-practice SaaS with 298 active users; and MiniTube PiP, a 5-star Chrome extension."
+	description="Case studies from Arya Aji Kusuma: a live exam-practice SaaS with 400+ registered users; and MiniTube PiP, a 5-star Chrome extension."
 />
 
 <section class="wrap page">

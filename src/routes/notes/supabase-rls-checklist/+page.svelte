@@ -77,7 +77,7 @@
 
 	<p>
 		If you would rather have someone else run these checks, I do this as a fixed-price
-		<a href="/services/supabase-security-audit">Supabase security audit</a>, with a written report and the SQL to fix
-		each issue.
+		<a href="/services/supabase-security-audit">Supabase setup check</a>, with a plain list of issues and the SQL to fix
+		each one.
 	</p>
 </NoteLayout>

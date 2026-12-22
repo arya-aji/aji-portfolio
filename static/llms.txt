@@ -1,21 +1,22 @@
 # Arya Aji Kusuma
 
-> Freelance full-stack developer based in Jakarta, Indonesia (UTC+7), working remotely with small teams worldwide. Takes over, fixes and hardens Next.js and Supabase apps: code audits, Supabase security audits (row-level security, auth, keys) and fixes for apps built with AI tools such as Lovable, Bolt, v0 or Cursor. Work is quoted at a fixed price per milestone and paid through Upwork escrow.
+> Developer based in Jakarta, Indonesia (UTC+7), working remotely with small teams worldwide. Uses AI to help people solve their problems: turns repetitive work, messy spreadsheets and slow processes into simple web apps, dashboards and automations. Plans the work, builds it with AI and checks every step himself. Work is quoted at a fixed price per milestone and paid through Upwork escrow.
 
 Key facts:
-- Name: Arya Aji Kusuma (also "Aji")
-- Focus: Next.js, Supabase, PostgreSQL, TypeScript, SvelteKit
-- How projects start: a short audit (about 3 days), then fixed-price, tested milestones
-- Own products: an exam-practice SaaS with 298 active users on Supabase with row-level security; MiniTube PiP, a Chrome extension rated 5 stars
+- Name: Arya Aji Kusuma (also "Aji"), "professionally lazy developer"
+- Builds: simple web apps, dashboards and data cleanup, workflow automation, AI features with a human check, browser extensions
+- Usual tools: SvelteKit, Next.js, Supabase, PostgreSQL, Python, Cloudflare
+- How projects start: describe the problem, get a fixed quote within 24 hours, then tested milestones
+- Own products: an exam-practice SaaS with 400+ registered users and 3,900+ practice questions with written explanations (AI-drafted, checked before publishing); MiniTube PiP, a Chrome extension rated 5 stars
 - Contact: hello@aryaaji.com or the form at https://aryaaji.com/contact (reply within 24 hours)
 - Hire on Upwork: https://www.upwork.com/freelancers/aryaajik
 
 ## Services
 
-- [Next.js and Supabase app rescue](https://aryaaji.com/services/nextjs-supabase-rescue): take over a half-finished or breaking app, audit it, then fix it in milestones
-- [Supabase security audit](https://aryaaji.com/services/supabase-security-audit): RLS policies, auth, storage, keys and functions, with a written report and fix SQL
-- [Fixing AI-built apps](https://aryaaji.com/services/fix-ai-built-app): secure and fix apps made with Lovable, Bolt, v0 or Cursor
-- [All services](https://aryaaji.com/services)
+- [All services](https://aryaaji.com/services): web apps, dashboards, automation, AI features, browser extensions
+- [Finishing AI-built apps](https://aryaaji.com/services/fix-ai-built-app): finish and fix apps started with Lovable, Bolt, v0 or Cursor
+- [Fixing a half-built web app](https://aryaaji.com/services/nextjs-supabase-rescue): small Next.js or Supabase apps someone left half-done
+- [Supabase setup check](https://aryaaji.com/services/supabase-security-audit): common setup mistakes (row-level security, keys, storage), not a formal security audit
 
 ## Work
 

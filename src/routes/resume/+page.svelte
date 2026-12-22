@@ -12,7 +12,7 @@
 <section class="wrap page">
 	<header class="head">
 		<h1>Arya Aji Kusuma</h1>
-		<p class="lede">Full-stack developer. Focus, in order: web apps, data pipelines and dashboards, workflow automation, browser extensions.</p>
+		<p class="lede">Developer who uses AI to solve problems. Focus, in order: web apps, data pipelines and dashboards, workflow automation, browser extensions.</p>
 		<p class="contact">
 			{site.location}<br />
 			<a href={`mailto:${site.email}`}>{site.email}</a><br />
