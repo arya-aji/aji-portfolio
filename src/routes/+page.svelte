@@ -2,7 +2,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import WorkCard from '$lib/components/WorkCard.svelte';
 	import ContactForm from '$lib/components/ContactForm.svelte';
-	import { services, rescueSteps, faq } from '$lib/data/services';
+	import { services, homeSteps, faq } from '$lib/data/services';
 	import { servicePages } from '$lib/data/servicePages';
 	import { testimonials } from '$lib/data/testimonials';
 	import { work } from '$lib/data/work';
@@ -11,18 +11,20 @@
 
 	// Only the released, live products sit on the home page; everything else is on /projects.
 	const featured = work.filter((w) => w.featured);
-	const rescue = services.find((s) => s.id === 'rescue')!;
-	const otherServices = services.filter((s) => s.id !== 'rescue');
+	// The first three services get full rows on the home page; the rest are linked below them.
+	const mainServices = services.slice(0, 3);
+	const otherServices = services.slice(3);
 
-	// Proof strip under the hero. Only facts that can be checked; add user counts here when they are confirmed.
+	// Proof strip under the hero. Only facts that can be checked. Gerbang Dinas numbers come from its database
+	// (checked 2026-12-22: 412 registered users, 3,940 published questions). Rounded down so they stay true.
 	const proof = [
-		{ big: '298', small: 'active users on Gerbang Dinas, my live exam-practice SaaS' },
-		{ big: '5 stars', small: 'for MiniTube PiP on the Chrome Web Store' },
-		{ big: '24 hours', small: 'to a fixed quote, paid per milestone through Upwork escrow' }
+		{ big: '400+', small: 'registered users on Gerbang Dinas, the exam-practice platform I built with AI and run' },
+		{ big: '3,900+', small: 'practice questions there, each with a written explanation, drafted with AI and checked before publishing' },
+		{ big: '5 stars', small: 'for MiniTube PiP on the Chrome Web Store' }
 	];
 
 	// Rotating role under the giant name, typed with a caret.
-	const roles = ['Next.js + Supabase Developer', 'Full-Stack Developer', 'Automation Engineer'];
+	const roles = ['AI-Assisted Developer', 'Web Apps & Dashboards', 'Automation Builder'];
 	let typed = $state(roles[0]);
 	onMount(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -69,20 +71,20 @@
 			name: site.name,
 			url: site.url,
 			image: `${site.url}/img/arya-cutout.webp`,
-			jobTitle: 'Next.js and Supabase developer',
-			description: 'Freelance full-stack developer in Jakarta who takes over, fixes and hardens Next.js and Supabase apps for small teams.',
+			jobTitle: 'AI-assisted developer',
+			description: 'Developer in Jakarta who uses AI to help people solve their problems: simple web apps, dashboards and automations, planned, built and checked step by step.',
 			email: `mailto:${site.email}`,
 			address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
 			alumniOf: { '@type': 'CollegeOrUniversity', name: 'Politeknik Statistika STIS' },
-			knowsAbout: ['Next.js', 'Supabase', 'Supabase row-level security', 'PostgreSQL', 'TypeScript', 'SvelteKit', 'Code audits', 'Web application security', 'Full-stack web development', 'Python automation', 'Chrome extension development'],
+			knowsAbout: ['AI-assisted development', 'Workflow automation', 'Dashboards', 'Full-stack web development', 'SvelteKit', 'Next.js', 'Supabase', 'PostgreSQL', 'TypeScript', 'Python automation', 'Chrome extension development'],
 			sameAs: [site.github, site.linkedin, site.upwork]
 		},
 		{
 			'@context': 'https://schema.org',
 			'@type': 'ProfessionalService',
 			'@id': `${site.url}/#service`,
-			name: 'Arya Aji Kusuma, Next.js and Supabase development',
-			description: 'Takes over, fixes and hardens Next.js and Supabase apps: code audits, Supabase security audits and fixes for AI-built apps, in fixed-price milestones.',
+			name: 'Arya Aji Kusuma, AI-assisted development',
+			description: 'Uses AI to turn repetitive work and messy data into simple web apps, dashboards and automations, in fixed-price milestones.',
 			url: `${site.url}/services`,
 			image: `${site.url}${site.ogImage}`,
 			founder: { '@id': `${site.url}/#person` },
@@ -93,9 +95,7 @@
 				name: 'Services',
 				itemListElement: [
 					...servicePages.map((s) => ({ '@type': 'Offer', itemOffered: { '@id': `${site.url}/services/${s.slug}#service` } })),
-					...services
-						.filter((s) => s.id !== 'rescue')
-						.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.pitch } }))
+					...services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.pitch } }))
 				]
 			}
 		},
@@ -116,15 +116,15 @@
 </script>
 
 <Seo
-	title="Next.js and Supabase Developer for Hire | Arya Aji Kusuma"
-	description="Freelance Next.js and Supabase developer who takes over, fixes and hardens apps for small teams: code and Supabase security audits in 3 days, fixed-price milestones."
+	title="AI-Assisted Developer for Apps, Dashboards and Automations | Arya Aji Kusuma"
+	description="I use AI to help you solve problems: simple web apps, dashboards and automations that replace repetitive work, planned and checked step by step. Fixed quote in 24 hours."
 	{jsonLd}
 />
 
 <!-- HERO: the offer is the largest text; the name sits smaller beside the portrait -->
 <section class="hero" aria-labelledby="hero-h">
 	<div class="container hero-in">
-		<h1 id="hero-h" class="headline">I take over, fix and harden <span class="outline">Next.js</span> and <span class="outline">Supabase</span> apps for small teams.</h1>
+		<h1 id="hero-h" class="headline">I use <span class="outline">AI</span> to help you solve the problems that eat your week.</h1>
 
 		<span class="portrait">
 			<img
@@ -141,8 +141,8 @@
 		<div class="hero-copy">
 			<p class="name-line"><span class="solid">Arya</span> <span class="outline">Aji</span> Kusuma</p>
 			<p class="role" aria-label={roles[0]}><span aria-hidden="true">{typed}</span><span class="caret" aria-hidden="true"></span></p>
-			<p class="tag">Half-finished codebase, or an MVP that breaks under real users? I fix it in tested milestones.</p>
-			<p class="hero-proof"><strong>298</strong> active users on my live SaaS</p>
+			<p class="tag">Messy spreadsheets, repetitive tasks, a process that takes hours? I turn them into simple web apps, dashboards and automations, and check every step myself.</p>
+			<p class="hero-proof"><strong>400+</strong> registered users on a platform I built with AI</p>
 			<div class="hero-actions">
 				<a class="btn arrow" href={bookingHref}>{ctaLong}</a>
 				<a class="text-link" href="#work">See case studies</a>
@@ -191,25 +191,28 @@
 		<header class="section-head reveal">
 			<div>
 				<p class="eyebrow">Services</p>
-				<h2 id="svc-h">Start with an audit. Fix only what matters.</h2>
+				<h2 id="svc-h">Tell me the problem. I’ll build the simplest thing that fixes it.</h2>
 			</div>
-			<p>You learn how bad things are, in writing, before you commit to a bigger budget.</p>
+			<p>I plan the work, build it with AI and check every step myself, so you get a tool that works, not a pile of generated code.</p>
 		</header>
 
 		<ol class="rows">
-			<li class="row reveal" id={rescue.id}>
-				<span class="idx">01</span>
-				<div class="row-main">
-					<h3><a href="/services/nextjs-supabase-rescue">{rescue.title}</a></h3>
-					<ul class="points">
-						{#each rescue.examples as ex}<li>{ex}</li>{/each}
-					</ul>
-					<a class="btn sm arrow row-link" href={bookingHref}>{ctaShort}</a>
-				</div>
-				<span class="when price"><strong>{site.auditPrice ? `From ${site.auditPrice}` : rescue.price}</strong><small>{rescue.timeline}</small></span>
-			</li>
+			{#each mainServices as svc, i (svc.id)}
+				<li class="row reveal" id={svc.id}>
+					<span class="idx">{String(i + 1).padStart(2, '0')}</span>
+					<div class="row-main">
+						<h3>{svc.title}</h3>
+						<p class="org">{svc.pitch}</p>
+						<ul class="points">
+							{#each svc.examples as ex}<li>{ex}</li>{/each}
+						</ul>
+						{#if i === 0}<a class="btn sm arrow row-link" href={bookingHref}>{ctaShort}</a>{/if}
+					</div>
+					<span class="when price"><strong>{svc.price}</strong><small>{svc.timeline}</small></span>
+				</li>
+			{/each}
 		</ol>
-		<p class="also reveal">Focused audits: <a href="/services/supabase-security-audit">Supabase security audit</a> and <a href="/services/fix-ai-built-app">fixing apps built with Lovable, Bolt or v0</a>. Also available: {otherServices.map((o) => o.title.toLowerCase()).join(', ')}. AI features with a human check, like AI-drafted content that goes live only after review. <a href="/services">All services</a></p>
+		<p class="also reveal">Also available: {otherServices.map((o, i) => (i === 0 ? o.title : o.title.toLowerCase())).join(' and ')}. Started an app with an AI builder and got stuck? I can <a href="/services/fix-ai-built-app">finish apps built with Lovable, Bolt or v0</a> or <a href="/services/nextjs-supabase-rescue">fix a half-built web app</a>. <a href="/services">All services</a></p>
 	</div>
 </section>
 
@@ -244,7 +247,7 @@
 			</div>
 		</header>
 		<ol class="rows">
-			{#each rescueSteps as st, i}
+			{#each homeSteps as st, i}
 				<li class="row reveal">
 					<span class="idx">{String(i + 1).padStart(2, '0')}</span>
 					<div class="row-main">
@@ -282,7 +285,7 @@
 <section class="section contact" id="contact" aria-labelledby="contact-h">
 	<div class="container">
 		<p class="eyebrow">Contact</p>
-		<h2 id="contact-h" class="big reveal">Tell me what’s broken in your app.</h2>
+		<h2 id="contact-h" class="big reveal">Tell me what eats your time.</h2>
 		<p class="contact-note">{site.booking ? 'Book a free 20-minute call, or describe the problem below.' : 'Describe the problem below and I will set up a free 20-minute call.'} I reply within 24 hours from Jakarta (UTC+7) with next steps or a fixed quote.</p>
 		{#if site.booking}<p class="contact-book"><a class="btn arrow" href={site.booking} rel="noopener" target="_blank">Book a free 20-minute call</a></p>{/if}
 		<div class="form-wrap">
@@ -614,13 +617,6 @@
 		color: var(--color-muted);
 		font-variant-numeric: tabular-nums;
 		padding-top: 0.4em;
-	}
-	.row-main h3 a {
-		color: inherit;
-		text-decoration: none;
-	}
-	.row-main h3 a:hover {
-		text-decoration: underline;
 	}
 	.row-main h3 {
 		font-size: clamp(1.35rem, 1vw + 1rem, 1.85rem);

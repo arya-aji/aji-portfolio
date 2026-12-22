@@ -30,7 +30,7 @@ export const work: Work[] = [
 		title: 'Gerbang Dinas',
 		kind: 'SaaS product',
 		year: '2026',
-		tagline: 'Live exam-practice SaaS with 298 active users',
+		tagline: 'Live exam-practice platform with 400+ registered users',
 		badge: 'Live',
 		summary:
 			'A mobile-first tryout platform that copies the real exam screen: server-controlled timer, flag-for-review, autosave, and scores per subtest against the passing grade.',
@@ -45,7 +45,9 @@ export const work: Work[] = [
 		stack: ['Astro', 'SvelteKit', 'Supabase', 'PostgreSQL', 'Midtrans', 'Cloudflare'],
 		links: [{ label: 'Open gerbangdinas.com', href: 'https://gerbangdinas.com' }],
 		outcome: [
-			'298 active users, close to 300 within the first 2 weeks',
+			'400+ registered users in its first 7 weeks',
+			'300+ people have taken a tryout',
+			'3,900+ practice questions, each with a written explanation',
 			'Sized for 1,000 concurrent test-takers',
 			'Answer keys never reach the browser',
 			'First-year infra budget under Rp1 juta'

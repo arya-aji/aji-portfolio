@@ -27,9 +27,10 @@
 		<div>
 			<h2>Focus areas</h2>
 			<ul class="plain">
-				<li>Full-stack web apps</li>
-				<li>Data pipelines & dashboards</li>
+				<li>Simple web apps</li>
+				<li>Dashboards & data cleanup</li>
 				<li>Workflow automation</li>
+				<li>AI features with a human check</li>
 				<li>Browser extensions</li>
 			</ul>
 		</div>

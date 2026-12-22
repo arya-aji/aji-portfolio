@@ -21,47 +21,93 @@ export type ServicePage = {
 	faq: { q: string; a: string }[];
 };
 
+// Slugs are kept from the earlier Next.js/Supabase positioning so existing links and search results still work.
+// Copy is honest about scope: small apps, AI-assisted, every step checked. No formal security audits.
 export const servicePages: ServicePage[] = [
 	{
-		slug: 'nextjs-supabase-rescue',
-		seoTitle: 'Next.js and Supabase developer to take over and fix your app',
-		h1: 'Next.js and Supabase developer to take over and fix your app',
-		name: 'Next.js and Supabase app rescue',
+		slug: 'fix-ai-built-app',
+		seoTitle: 'Finish an app you started with Lovable, Bolt, v0 or Cursor',
+		h1: 'Finish an app you started with Lovable, Bolt, v0 or Cursor',
+		name: 'Finishing AI-built apps',
 		description:
-			'Freelance Next.js and Supabase developer who takes over half-finished or breaking apps: audit in 3 days, then fixed-price, tested milestones through Upwork escrow.',
+			'Started an app with an AI builder and got stuck? I build with the same kind of tools, with a plan and a check at every step, to get it working for real users.',
 		answer:
-			'I take over Next.js and Supabase apps that another developer left half-done, or MVPs that start breaking once real users arrive. I start with a 3-day audit of the code, database and deployment, then fix what matters most in small, tested, fixed-price milestones, with written notes your team can maintain.',
+			'AI app builders get you to a demo fast, then every new prompt starts breaking something that used to work. I build with AI every day too, but with a plan: I read what the tool generated, write down what is missing, then fix and finish the app in small steps, checking each one before it reaches you. Basic safety comes first, like turning on row-level security and keeping keys out of the browser.',
+		forWho: [
+			'Founders who built an MVP with Lovable, Bolt, v0, Replit or Cursor and now have real users',
+			'Apps where every new prompt to the AI breaks something that worked before',
+			'Teams that want to keep the app but move it into a normal repository and deployment'
+		],
+		checks: {
+			title: 'The problems I see most',
+			items: [
+				'Supabase tables readable or writable by anyone with the public key',
+				'Login that works in the browser but not on the server, or the other way round',
+				'Forms, payments and emails that fail without telling anyone',
+				'The same logic copied into many components, so one fix needs ten edits',
+				'No tests, so each change is a guess'
+			]
+		},
+		deliverables: [
+			'A plain-language note on what works, what is missing and what each fix would take',
+			'Fixes and missing features as fixed-price milestones, each tested before you approve it',
+			'The project in your own GitHub repository with a working deploy, so you are not tied to one tool'
+		],
+		timeline: 'First look in 2 to 3 days, then milestones',
+		price: 'Fixed price per milestone, quoted within 24 hours',
+		faq: [
+			{
+				q: 'Can I keep using Lovable or Bolt after you fix it?',
+				a: 'Yes, if you want to. I tell you which parts are safe to keep editing with the tool and which parts should only change through reviewed code.'
+			},
+			{
+				q: 'Is it cheaper to start over?',
+				a: 'Usually not. Most AI-built apps have a usable core and a few gaps. My first look tells you which case you are in before you spend more.'
+			},
+			{
+				q: 'Do you use AI tools yourself?',
+				a: 'Yes, every day. I plan the work, give the AI clear instructions and check what it writes. I wrote about how I keep AI-generated code small in my notes.'
+			}
+		]
+	},
+	{
+		slug: 'nextjs-supabase-rescue',
+		seoTitle: 'Finish or fix a half-built Next.js or Supabase app',
+		h1: 'Finish or fix a half-built web app',
+		name: 'Fixing a half-built web app',
+		description:
+			'Your developer left, or the MVP stopped working? I go through the app with AI, tell you in plain words where it stands, and fix what blocks you in small, tested steps.',
+		answer:
+			'If you have a small Next.js or Supabase app that someone left half-done, I start by reading through it with AI tools and writing down, in plain words, what works, what is broken and what each fix would take. Then I fix the most important problems in small, fixed-price steps, and you test each one before you pay. Small, clear jobs suit me best; for a large codebase or a formal security review, a specialist is a better fit, and I will tell you so.',
 		forWho: [
 			'Founders whose developer left in the middle of the project',
-			'Small teams with an MVP that is slow, buggy or failing under real users',
-			'Agencies that need a second pair of hands on a Next.js or Supabase client project'
+			'Small teams whose internal tool or MVP stopped working',
+			'Anyone with a demo that needs a few more features before people can use it'
 		],
 		checks: {
 			title: 'What I look at first',
 			items: [
-				'Row-level security policies, auth flows and who can read or change which rows',
-				'Leaked keys and secrets, and where the service role key is used',
-				'Slow queries, missing indexes and N+1 data fetching',
-				'Server and client boundaries in the Next.js App Router, caching and revalidation',
-				'Error handling, logging and what happens when a payment or webhook fails',
-				'Build, deployment and environment setup on Vercel, Cloudflare or a VPS'
+				'What already works, and what each screen and table is for',
+				'The errors and broken flows users run into first',
+				'Basic setup: logins, row-level security turned on, keys kept out of the browser',
+				'How the app is deployed, and how to run it again from scratch'
 			]
 		},
 		deliverables: [
-			'A written audit report with a prioritised fix list and estimates, yours to keep',
-			'Fixes as fixed-price milestones, each with tests around what was broken',
+			'A plain-language note on the state of the app, with a short fix list and prices',
+			'Fixes as fixed-price milestones, each tested before you approve it',
 			'A short handover note so your team, or the next developer, can carry on'
 		],
-		timeline: 'Audit in 3 days, then fixes in milestones',
+		timeline: 'First look in 2 to 3 days, then fixes in milestones',
 		price: 'Fixed price per milestone, quoted within 24 hours',
 		faq: [
 			{
 				q: 'Can you work on code I did not write with you?',
-				a: 'Yes. Taking over existing code is the main thing I do. The audit is how I learn the codebase before I promise anything.'
+				a: 'Yes, if it is a small app. I read it first and tell you honestly whether I am the right person before you pay for any fixes.'
 			},
 			{
 				q: 'Do you need access to production?',
-				a: 'Not at first. A copy of the repository and read access to a staging or development Supabase project is enough for the audit. Production access is only needed when a fix has to be deployed, and only with your approval.'
+				a: 'Not at first. A copy of the repository and read access to a staging or development project is enough to start. Production access is only needed when a fix has to be deployed, and only with your approval.'
 			},
 			{
 				q: 'Do you rewrite everything?',
@@ -75,39 +121,41 @@ export const servicePages: ServicePage[] = [
 	},
 	{
 		slug: 'supabase-security-audit',
-		seoTitle: 'Supabase security audit: RLS policies, auth and API keys',
-		h1: 'Supabase security audit: RLS policies, auth and API keys',
-		name: 'Supabase security audit',
+		seoTitle: 'Supabase setup check: row-level security, keys and storage basics',
+		h1: 'Supabase setup check for small apps',
+		name: 'Supabase setup check',
 		description:
-			'A Supabase security audit by a developer who runs Supabase in production: row-level security, auth, storage, keys and edge functions, with a written fix list in 3 days.',
+			'A quick check of the Supabase basics small apps often miss: row-level security on every table, keys out of the browser, storage set right. You get a plain fix list.',
 		answer:
-			'A Supabase security audit checks whether anyone holding your public anon key can read or change data they should not. I review every table’s row-level security policies, your auth setup, storage buckets, database functions and where secrets live, then give you a written report in 3 days with each issue, how to reproduce it and the SQL or code to fix it.',
+			'This is a check of the Supabase settings that small apps, especially AI-built ones, often get wrong. I go through Supabase’s own security advisor, every table’s row-level security, your storage buckets and where your keys live, then give you a plain list of what to change, with the SQL to do it. It covers the common mistakes; it is not a formal security audit or penetration test.',
 		forWho: [
 			'Apps built quickly with Supabase, including apps generated by Lovable, Bolt or v0',
-			'Teams about to launch, raise money or sign a client who will ask about security',
-			'Anyone who has never tested their app as a logged-out or ordinary logged-in user'
+			'Teams about to launch who want the common mistakes caught first',
+			'Anyone who has never tried their app as a logged-out or ordinary logged-in user'
 		],
 		checks: {
-			title: 'What the audit covers',
+			title: 'What the check covers',
 			items: [
 				'Tables in exposed schemas with row-level security turned off',
-				'Policies that are too broad, such as using (true), or that trust data the user can change',
+				'Policies that let everyone in, such as using (true)',
 				'Insert and update policies without a with check clause',
-				'Views and security definer functions that bypass row-level security',
-				'Storage buckets and their policies, public or private',
+				'Storage buckets and whether they are public or private',
 				'The service role key or other secrets in client code, the repository or the browser',
-				'Auth settings: email confirmation, redirect URLs, password and OTP rules',
-				'Edge functions and webhooks that skip authorisation checks'
+				'Basic auth settings: email confirmation and redirect URLs'
 			]
 		},
 		deliverables: [
-			'A written report ranked by risk, each issue with steps to reproduce it',
-			'Ready-to-run SQL for policy fixes, tested against a copy of your schema',
-			'An optional follow-up milestone where I apply and verify the fixes'
+			'A plain list of issues, most urgent first, each with how to see it yourself',
+			'SQL for the policy fixes, tried on a copy of your schema',
+			'An optional follow-up milestone where I apply the fixes'
 		],
-		timeline: 'Report in 3 days for most small and medium apps',
+		timeline: 'Usually 2 to 3 days for a small app',
 		price: 'Fixed price, quoted after a look at your schema',
 		faq: [
+			{
+				q: 'Is this a full security audit?',
+				a: 'No. It catches the common setup mistakes. If your app handles payments at scale, health data or anything regulated, get a dedicated security review.'
+			},
 			{
 				q: 'Is the Supabase anon key safe to put in the browser?',
 				a: 'Yes, it is designed to be public. It is only safe when row-level security is on for every exposed table and the policies are correct. The service role key is different: it bypasses row-level security and must never reach the browser.'
@@ -118,53 +166,7 @@ export const servicePages: ServicePage[] = [
 			},
 			{
 				q: 'Do you run Supabase yourself?',
-				a: 'Yes. Gerbang Dinas, my own exam-practice SaaS with 298 active users, runs on Supabase with row-level security across three apps that share one database.'
-			}
-		]
-	},
-	{
-		slug: 'fix-ai-built-app',
-		seoTitle: 'Fix and harden an app built with Lovable, Bolt, v0 or Cursor',
-		h1: 'Fix and harden an app built with Lovable, Bolt, v0 or Cursor',
-		name: 'Fixing AI-built apps',
-		description:
-			'Your AI-built app works in the demo but breaks with real users? I fix and secure apps made with Lovable, Bolt, v0 or Cursor on React, Next.js and Supabase.',
-		answer:
-			'AI app builders get you to a working demo fast, but the code they generate often ships with open database tables, keys in the browser, missing error handling and logic that breaks with real users. I review the generated React, Next.js and Supabase code like any inherited codebase, secure the data first, then fix the bugs that block your launch, in fixed-price milestones.',
-		forWho: [
-			'Founders who built an MVP with Lovable, Bolt, v0, Replit or Cursor and now have real users',
-			'Apps where every new prompt to the AI breaks something that worked before',
-			'Teams that want to keep the app but move it into a normal repository and deployment'
-		],
-		checks: {
-			title: 'The problems I see most',
-			items: [
-				'Supabase tables readable or writable by anyone with the public key',
-				'Login that works in the browser but not on the server, or the other way round',
-				'Payments and webhooks with no retry, no idempotency and no logging',
-				'The same logic copied into many components, so one fix needs ten edits',
-				'No tests, so each change is a guess'
-			]
-		},
-		deliverables: [
-			'A security pass on the database and keys before anything else',
-			'Bug fixes as fixed-price milestones, each tested before you approve it',
-			'The project in your own GitHub repository with a working deploy, so you are not tied to one tool'
-		],
-		timeline: 'Security pass in 3 days, fixes in milestones after that',
-		price: 'Fixed price per milestone, quoted within 24 hours',
-		faq: [
-			{
-				q: 'Can I keep using Lovable or Bolt after you fix it?',
-				a: 'Yes, if you want to. I tell you which parts are safe to keep editing with the tool and which parts should only change through reviewed code.'
-			},
-			{
-				q: 'Is it cheaper to start over?',
-				a: 'Usually not. Most AI-built apps have a sound core and a few dangerous gaps. The audit tells you which case you are in before you spend more.'
-			},
-			{
-				q: 'Do you use AI tools yourself?',
-				a: 'Yes, every day, with strict rules and review. I wrote about how I keep AI-generated code small and correct in my notes.'
+				a: 'Yes. Gerbang Dinas, the exam-practice platform I built and run, has 400+ registered users on Supabase with row-level security across three apps that share one database.'
 			}
 		]
 	}
