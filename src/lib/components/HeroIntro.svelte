@@ -12,6 +12,7 @@
 	let paused = $state(false); // the visitor pressed pause
 	let open = $state(false);
 	let onScreen = false;
+	let retries = 0;
 
 	function sync() {
 		if (onScreen && !paused && !open) loop.play().catch(() => {});
@@ -42,8 +43,22 @@
 		dialog.showModal();
 		open = true;
 		sync();
+		retries = 0;
+		if (movie.error) movie.load();
 		movie.currentTime = 0;
 		movie.play().catch(() => {});
+	}
+
+	// A dropped connection leaves the player stuck: load the film again and carry on from the same place
+	function retry() {
+		if (!open || retries++ >= 3) return;
+		const at = movie.currentTime;
+		setTimeout(() => {
+			if (!open) return;
+			movie.load();
+			movie.currentTime = at;
+			movie.play().catch(() => {});
+		}, 500 * retries);
 	}
 
 	function closed() {
@@ -97,7 +112,7 @@
 	<div class="film-in">
 		<button class="btn ghost sm close" type="button" onclick={() => dialog.close()}>Close</button>
 		<!-- svelte-ignore a11y_media_has_caption (music only; the words are on screen and described below) -->
-		<video bind:this={movie} src={film} poster="/video/intro-poster.webp" width="1920" height="1080" controls playsinline preload="none" aria-describedby="film-text"></video>
+		<video bind:this={movie} src={film} poster="/video/intro-poster.webp" width="1920" height="1080" controls playsinline preload="none" onerror={retry} aria-describedby="film-text"></video>
 		<p id="film-text" class="visually-hidden">
 			A 30-second animated intro with music and no speech. Arya, drawn as an Indonesian shadow puppet, says hi, meets a pile of messy spreadsheets, and uses AI to turn it into a simple web app, a
 			dashboard and an automation, checking every step himself. It then shows Gerbang Dinas and MiniTube PiP, and ends on his name and aryaaji.com.
