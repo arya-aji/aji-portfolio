@@ -212,7 +212,7 @@
 				</li>
 			{/each}
 		</ol>
-		<p class="also reveal">Also available: {otherServices.map((o) => o.title.toLowerCase()).join(', ')}. Started an app with an AI builder and got stuck? I can <a href="/services/fix-ai-built-app">finish apps built with Lovable, Bolt or v0</a> or <a href="/services/nextjs-supabase-rescue">fix a half-built web app</a>. <a href="/services">All services</a></p>
+		<p class="also reveal">Also available: {otherServices.map((o, i) => (i === 0 ? o.title : o.title.toLowerCase())).join(' and ')}. Started an app with an AI builder and got stuck? I can <a href="/services/fix-ai-built-app">finish apps built with Lovable, Bolt or v0</a> or <a href="/services/nextjs-supabase-rescue">fix a half-built web app</a>. <a href="/services">All services</a></p>
 	</div>
 </section>
 
