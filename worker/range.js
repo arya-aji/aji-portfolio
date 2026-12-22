@@ -12,8 +12,11 @@ export function parseRange(header, size) {
 }
 
 export async function withRange(request, res) {
-	if (res.status !== 200) return res;
+	if (res.status !== 200 && res.status !== 304) return res;
 	const headers = new Headers(res.headers);
+	// Kept for a day, so the player does not ask again about parts it already has on every seek
+	headers.set('Cache-Control', 'public, max-age=86400');
+	if (res.status === 304) return new Response(null, { status: 304, headers });
 	headers.set('Accept-Ranges', 'bytes');
 	const ifRange = request.headers.get('if-range');
 	const wanted = request.method === 'GET' && request.headers.has('range') && (!ifRange || ifRange === res.headers.get('etag'));
