@@ -39,12 +39,13 @@ All colour goes through `src/lib/styles/tokens.css`. Token names are kept from v
 
 ## Imagery
 
-- Hero portrait: `static/img/arya-cutout.webp`, the owner's pixel-art portrait with the background removed, greyscale, faded at the bottom with a mask.
+- Hero (`HeroIntro.svelte`): the owner's pixel-art portrait as a waving wayang puppet on white. `static/img/arya-wave.webp` is the first frame, `static/video/arya-wave.webm` / `.mp4` the 4-second loop. Greyscale by default, colour on hover, faded at the bottom with a mask. A click opens the 30-second intro (`static/video/arya-aji-intro.mp4`) in a dialog, with sound.
+- `static/img/arya-cutout.webp` is still the portrait used in structured data.
 - Product images: `static/img/blur-your-whatsapp.webp`, `static/img/skui.webp`, shown `contain` in grey wells.
 
 ## Motion
 
-- Hero name rises in, portrait fades up, role line types and deletes with a blinking caret.
+- Hero name rises in, the puppet fades up and waves (paused off screen, with its own pause button; a still image under reduced motion or data saver), role line types and deletes with a blinking caret.
 - Sections and rows reveal on scroll (`.reveal`, only when JS runs).
 - Cards lift 3px on hover. All motion is off under `prefers-reduced-motion`.
 
