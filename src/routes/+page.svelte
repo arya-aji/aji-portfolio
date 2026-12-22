@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
+	import HeroIntro from '$lib/components/HeroIntro.svelte';
 	import WorkCard from '$lib/components/WorkCard.svelte';
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import { services, homeSteps, faq } from '$lib/data/services';
@@ -126,17 +127,7 @@
 	<div class="container hero-in">
 		<h1 id="hero-h" class="headline">I use <span class="outline">AI</span> to help you solve the problems that eat your week.</h1>
 
-		<span class="portrait">
-			<img
-				src="/img/arya-cutout.webp"
-				alt="Pixel-art portrait of Arya Aji Kusuma"
-				width="724"
-				height="719"
-				fetchpriority="high"
-				decoding="async"
-			/>
-			<img class="portrait-color" src="/img/arya-cutout-color.webp" alt="" aria-hidden="true" width="724" height="719" decoding="async" />
-		</span>
+		<HeroIntro />
 
 		<div class="hero-copy">
 			<p class="name-line"><span class="solid">Arya</span> <span class="outline">Aji</span> Kusuma</p>
@@ -464,43 +455,6 @@
 		}
 	}
 
-	.portrait {
-		position: absolute;
-		z-index: 2;
-		left: 72%;
-		bottom: 0;
-		height: 90%;
-		width: auto;
-		max-width: none;
-		transform: translateX(-50%);
-		-webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
-		mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
-		aspect-ratio: 724 / 719;
-		animation: fade 1.2s var(--ease-out) 200ms both;
-	}
-	.portrait img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		image-rendering: pixelated;
-	}
-	/* grayscale by default; the colour version fades in on hover */
-	.portrait .portrait-color {
-		position: absolute;
-		inset: 0;
-		opacity: 0;
-		transition: opacity 400ms var(--ease-out);
-	}
-	.portrait:hover .portrait-color {
-		opacity: 1;
-	}
-	@keyframes fade {
-		from {
-			opacity: 0;
-			transform: translateX(-50%) translateY(24px);
-		}
-	}
-
 	.hero-copy {
 		grid-area: copy;
 		position: relative;
@@ -546,6 +500,11 @@
 	}
 
 
+	@media (max-width: 64rem) {
+		.hero-in {
+			min-height: min(100svh, 700px);
+		}
+	}
 	@media (max-width: 52rem) {
 		.hero {
 			margin-top: -76px;
@@ -559,23 +518,6 @@
 		.headline {
 			max-width: none;
 			font-size: clamp(2.25rem, 9vw, 3.75rem);
-		}
-		.portrait {
-			grid-area: portrait;
-			position: relative;
-			left: auto;
-			transform: none;
-			justify-self: center;
-			height: auto;
-			width: min(78vw, 360px);
-			margin-top: -10%;
-			animation-name: fade-m;
-		}
-		@keyframes fade-m {
-			from {
-				opacity: 0;
-				transform: translateY(24px);
-			}
 		}
 		.hero-copy {
 			padding-block: var(--space-xl) var(--space-lg);
@@ -732,12 +674,8 @@
 		transform: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.headline,
-		.portrait {
+		.headline {
 			animation: none;
-		}
-		.portrait .portrait-color {
-			transition: none;
 		}
 		:global(html.js) .reveal {
 			opacity: 1;

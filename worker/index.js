@@ -2,6 +2,7 @@
 // sends http and www.aryaaji.com to https://aryaaji.com, and keeps preview and
 // workers.dev copies of the site out of search results.
 import { handleContact } from './contact.js';
+import { withRange } from './range.js';
 
 const CANONICAL_HOST = 'aryaaji.com';
 
@@ -16,7 +17,8 @@ export default {
 			return Response.redirect(url.toString(), 301);
 		}
 		if (url.pathname === '/api/contact') return handleContact(request, env);
-		const res = await env.ASSETS.fetch(request);
+		let res = await env.ASSETS.fetch(request);
+		if (url.pathname.startsWith('/video/')) res = await withRange(request, res);
 		if (url.hostname !== CANONICAL_HOST) {
 			const copy = new Response(res.body, res);
 			copy.headers.set('X-Robots-Tag', 'noindex');
