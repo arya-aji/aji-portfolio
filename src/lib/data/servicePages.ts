@@ -166,7 +166,7 @@ export const servicePages: ServicePage[] = [
 			},
 			{
 				q: 'Do you run Supabase yourself?',
-				a: 'Yes. Gerbang Dinas, the exam-practice platform I built and run, has 400+ registered users on Supabase with row-level security across three apps that share one database.'
+				a: 'Yes. The exam-practice SaaS I built and run has 400+ registered users on Supabase with row-level security across three apps that share one database.'
 			}
 		]
 	}

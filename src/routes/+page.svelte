@@ -15,10 +15,10 @@
 	const mainServices = services.slice(0, 3);
 	const otherServices = services.slice(3);
 
-	// Proof strip under the hero. Only facts that can be checked. Gerbang Dinas numbers come from its database
+	// Proof strip under the hero. Only facts that can be checked. The exam-practice SaaS numbers come from its database
 	// (checked 2026-12-22: 412 registered users, 3,940 published questions). Rounded down so they stay true.
 	const proof = [
-		{ big: '400+', small: 'registered users on Gerbang Dinas, the exam-practice platform I built with AI and run' },
+		{ big: '400+', small: 'registered users on the exam-practice SaaS I built with AI and run' },
 		{ big: '3,900+', small: 'practice questions there, each with a written explanation, drafted with AI and checked before publishing' },
 		{ big: '5 stars', small: 'for MiniTube PiP on the Chrome Web Store' }
 	];

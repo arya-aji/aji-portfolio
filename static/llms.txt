@@ -7,7 +7,7 @@ Key facts:
 - Builds: simple web apps, dashboards and data cleanup, workflow automation, AI features with a human check, browser extensions
 - Usual tools: SvelteKit, Next.js, Supabase, PostgreSQL, Python, Cloudflare
 - How projects start: describe the problem, get a fixed quote within 24 hours, then tested milestones
-- Own products: Gerbang Dinas, an exam-practice platform with 400+ registered users and 3,900+ practice questions with written explanations (AI-drafted, checked before publishing); MiniTube PiP, a Chrome extension rated 5 stars
+- Own products: an exam-practice SaaS with 400+ registered users and 3,900+ practice questions with written explanations (AI-drafted, checked before publishing); MiniTube PiP, a Chrome extension rated 5 stars
 - Contact: hello@aryaaji.com or the form at https://aryaaji.com/contact (reply within 24 hours)
 - Hire on Upwork: https://www.upwork.com/freelancers/aryaajik
 
@@ -20,7 +20,7 @@ Key facts:
 
 ## Work
 
-- [Gerbang Dinas case study](https://aryaaji.com/projects/gerbang-dinas)
+- [Exam-practice SaaS case study](https://aryaaji.com/projects/exam-practice-saas)
 - [MiniTube PiP case study](https://aryaaji.com/projects/minitube-pip)
 - [All projects](https://aryaaji.com/projects)
 
