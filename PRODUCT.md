@@ -18,6 +18,8 @@ aryaaji.com is the personal portfolio and lead-generation site of Arya Aji Kusum
 
 ## Positioning
 
+Current headline (Dec 2026): "I use AI to help you solve the problems that eat your week." Arya plans the work, builds it with AI and checks every step himself. Do not claim security audits or "harden"; the older Next.js/Supabase rescue positioning is retired (its service URLs are kept with honest copy).
+
 "If you do it twice, I'll make it a tool." Arya is professionally lazy: he removes repetitive work for a living. Focus order: full-stack web apps first, then data (pipelines and dashboards), then automation, then browser extensions. Extensions remain a differentiator (he ships his own, including a sub-20KB, zero-dependency privacy extension on the Chrome Web Store). Internal tools/dashboards and Python data/workflow automation are supporting services. Background in applied statistics plus years of building in-house tools for a large data organisation back the claim with results, not adjectives.
 
 ## Operating Context

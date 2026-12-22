@@ -5,7 +5,7 @@
 
 <Seo
 	title="About Arya Aji Kusuma"
-	description="Arya Aji Kusuma is a Jakarta-based full-stack developer with an applied statistics background who builds web apps, data pipelines, automations and browser extensions."
+	description="Arya Aji Kusuma is a Jakarta-based developer with an applied statistics background who uses AI to help people solve problems with web apps, dashboards and automations."
 	type="profile"
 />
 
@@ -14,8 +14,8 @@
 		<div class="prose">
 			<h1>About</h1>
 			<p class="lede">
-				I’m Arya Aji Kusuma, a full-stack developer in Jakarta. I describe myself as professionally lazy: if I
-				have to do something twice, I’d rather build a tool that does it.
+				I’m Arya Aji Kusuma, a developer in Jakarta who uses AI to help people solve their problems. I describe
+				myself as professionally lazy: if I have to do something twice, I’d rather build a tool that does it.
 			</p>
 			<p>
 				I studied applied statistics at Politeknik Statistika STIS. By day I work in the public sector in
@@ -35,7 +35,7 @@
 				<li>Small, well-defined scope with a fixed price.</li>
 				<li>Async and written-first. I reply within 24 hours.</li>
 				<li>You get the source code and a short guide at the end.</li>
-				<li>AI tools speed me up; I still review every line for size and correctness.</li>
+				<li>AI writes most of the first draft. I plan the work, check every step and test the result myself.</li>
 			</ul>
 
 			<h2>Tools I use most</h2>

@@ -2,7 +2,7 @@ export const site = {
 	url: 'https://aryaaji.com',
 	name: 'Arya Aji Kusuma',
 	shortName: 'Arya Aji',
-	role: 'Freelance full-stack, data and automation developer',
+	role: 'AI-assisted developer for web apps, dashboards and automations',
 	email: 'hello@aryaaji.com',
 	location: 'Jakarta, Indonesia',
 	upwork: 'https://www.upwork.com/freelancers/aryaajik',
@@ -10,9 +10,7 @@ export const site = {
 	linkedin: 'https://www.linkedin.com/in/arya-aji-kusuma',
 	ogImage: '/og.png',
 	/** Cal.com or Calendly link for the free 20-minute call. Empty: buttons go to the contact form. */
-	booking: '',
-	/** Starting price of the audit, e.g. '$290'. Empty: shown as "Fixed price". */
-	auditPrice: ''
+	booking: ''
 } as const;
 
 /** Where every call button points. */

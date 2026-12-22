@@ -7,7 +7,7 @@
 
 <Seo
 	title="Start a project"
-	description="Tell Arya Aji Kusuma what is broken in your Next.js or Supabase app. You get a reply within 24 hours with next steps or a fixed quote."
+	description="Tell Arya Aji Kusuma the problem or the repetitive work you want gone. You get a reply within 24 hours with next steps or a fixed quote."
 />
 
 <section class="wrap page">

@@ -18,9 +18,9 @@ export const experience: Role[] = [
 		from: '2024',
 		to: 'Now',
 		points: [
-			'Build full-stack web apps, data pipelines, automations and browser extensions for small teams, quoted per milestone through Upwork escrow.',
+			'Use AI to build web apps, dashboards, automations and browser extensions for small teams, checking every step, quoted per milestone through Upwork escrow.',
 			'Ongoing client engagement: manage an ERPNext setup, add items to the warehouse and keep records complete and the team’s workflow on track.',
-			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase that has 298 active users.',
+			'Built and run Gerbang Dinas solo: a CAT-style tryout platform on SvelteKit and Supabase with 400+ registered users.',
 			'Shipped MiniTube PiP, a Manifest V3 extension rated 5 stars on the Chrome Web Store that pops YouTube into Picture-in-Picture in one click.'
 		],
 		tags: ['SvelteKit', 'Supabase', 'ERPNext', 'Manifest V3', 'Python'],
